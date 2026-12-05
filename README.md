@@ -9,6 +9,12 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/status-beta-orange" alt="Beta">
+  <img src="https://img.shields.io/badge/deploy-self--hosted-blue" alt="Self-hosted">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT">
+</p>
+
+<p align="center">
   <a href="https://cloud.q05.workers.dev/demo"><b>Открыть действующее демо</b></a>
   ·
   <a href="docs/INSTALL.md">Установка</a>
@@ -20,23 +26,18 @@
 
 ## Мобильное приложение
 
-Реальные снимки интерфейса из действующего демо. iPhone 16 Pro Max, viewport 440 × 956 CSS px, DPR 3, PNG. Развёрнутые экраны сохранены целиком, поэтому их высота больше стандартного кадра 1320 × 2868.
+Реальные снимки интерфейса из действующего демо. Нажмите на кадр, чтобы открыть полноразмерную версию. Развёрнутые окна и дополнительные кадры — в полной галерее.
 
 <table>
   <tr>
-    <td align="center"><a href="assets/screenshots/mobile/01-overview.png"><img src="assets/screenshots/mobile/01-overview.png" width="220" alt="Главный экран"></a><br><sub>Главный экран</sub></td>
-    <td align="center"><a href="assets/screenshots/mobile/02-expanded.png"><img src="assets/screenshots/mobile/02-expanded.png" width="220" alt="Все карточки"></a><br><sub>Все карточки</sub></td>
-    <td align="center"><a href="assets/screenshots/mobile/03-climate-schedule.png"><img src="assets/screenshots/mobile/03-climate-schedule.png" width="220" alt="Расписание климата"></a><br><sub>Расписание климата</sub></td>
+    <td align="center"><a href="assets/screenshots/mobile/01-overview.png"><img src="assets/screenshots/mobile/01-overview.png" width="260" alt="Главный экран"></a><br><sub>Главный экран</sub></td>
+    <td align="center"><a href="assets/screenshots/mobile/03-climate-schedule.png"><img src="assets/screenshots/mobile/03-climate-schedule.png" width="260" alt="Расписание климата"></a><br><sub>Расписание климата</sub></td>
+    <td align="center"><a href="assets/screenshots/mobile/12-battery-diagnostics.png"><img src="assets/screenshots/mobile/12-battery-diagnostics.png" width="260" alt="Диагностика батареи"></a><br><sub>Диагностика батареи</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="assets/screenshots/mobile/04-climate-temperature.png"><img src="assets/screenshots/mobile/04-climate-temperature.png" width="220" alt="Температура климата"></a><br><sub>Температура климата</sub></td>
-    <td align="center"><a href="assets/screenshots/mobile/12-battery-diagnostics.png"><img src="assets/screenshots/mobile/12-battery-diagnostics.png" width="220" alt="Диагностика батареи"></a><br><sub>Диагностика батареи</sub></td>
-    <td align="center"><a href="assets/screenshots/mobile/14-trips.png"><img src="assets/screenshots/mobile/14-trips.png" width="220" alt="Поездки"></a><br><sub>Поездки</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="assets/screenshots/mobile/23-cameras.png"><img src="assets/screenshots/mobile/23-cameras.png" width="220" alt="Камеры"></a><br><sub>Камеры</sub></td>
-    <td align="center"><a href="assets/screenshots/mobile/20-lights.png"><img src="assets/screenshots/mobile/20-lights.png" width="220" alt="Свет"></a><br><sub>Свет</sub></td>
-    <td align="center"><a href="assets/screenshots/mobile/24-head-unit-settings.png"><img src="assets/screenshots/mobile/24-head-unit-settings.png" width="220" alt="Настройки ГУ"></a><br><sub>Настройки ГУ</sub></td>
+    <td align="center"><a href="assets/screenshots/mobile/14-trips.png"><img src="assets/screenshots/mobile/14-trips.png" width="260" alt="Поездки"></a><br><sub>Поездки</sub></td>
+    <td align="center"><a href="assets/screenshots/mobile/20-lights.png"><img src="assets/screenshots/mobile/20-lights.png" width="260" alt="Управление светом"></a><br><sub>Управление светом</sub></td>
+    <td align="center"><a href="assets/screenshots/mobile/07-windows.png"><img src="assets/screenshots/mobile/07-windows.png" width="260" alt="Стёкла"></a><br><sub>Стёкла</sub></td>
   </tr>
 </table>
 
@@ -87,7 +88,7 @@
 
 - **Автомобиль:** Changan Qiyuan Q05; исследованная прошивка — SWC.5446. Совместимость других версий не гарантируется.
 - **ГУ:** Android 9+; для части функций нужны системные права, которые зависят от прошивки.
-- **Cloudflare:** бесплатный аккаунт с Workers и Durable Objects (SQLite); пластиковые/платные ресурсы не требуются.
+- **Cloudflare:** бесплатный аккаунт с Workers и Durable Objects (SQLite); платные ресурсы не требуются.
 - **Компьютер:** Windows 10/11, Node.js 22+, pnpm 11.25+; для Android — JDK 17, build-tools 34, android.jar 33.
 - **PWA:** современный Chrome/Safari; для push — поддержка Web Push на телефоне.
 
