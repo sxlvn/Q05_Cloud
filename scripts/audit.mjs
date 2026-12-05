@@ -7,6 +7,14 @@ const patterns = {
   privatePath: /[A-Za-z]:[\\/](?:GPT|DSH|Users)[\\/]/i,
   credentialAssignment: /(?:Q05_ADMIN_KEY|Q05_WEB_PASSWORD|Q05_DEVICE_TOKEN)\s*=\s*['"]?[a-f0-9]{32,}/,
 };
+// POSIX ERE-варианты для git grep по истории (без (?:...) и lookaround).
+const historyPatterns = {
+  privateKey: "-----BEGIN ([A-Z]+ )?PRIVATE KEY-----",
+  cloudToken: "(ghp_|github_pat_|AKIA|AIza)[0-9A-Za-z_]{16,}",
+  privatePath: "[A-Za-z]:[\\\\/](GPT|DSH|Users)[\\\\/]",
+  credentialAssignment: "(Q05_ADMIN_KEY|Q05_WEB_PASSWORD|Q05_DEVICE_TOKEN)[[:space:]]*=" +
+    "[[:space:]]*[\"']?[a-f0-9]{32,}",
+};
 const forbidden = /(?:\.(?:apk|jks|keystore|pk8|p12|zip|log|pem)$|(?:^|\/)\.dev\.vars(?!\.example$))/i;
 
 function check(label, data) {
@@ -47,10 +55,28 @@ if (process.argv.includes("--bundle")) {
   for (const name of execFileSync("git", ["ls-files", "-z"]).toString().split("\0").filter(Boolean)) {
     check(name, await readFile(name));
   }
-  const commits = execFileSync("git", ["rev-list", "--all"]).toString().trim().split(/\s+/).filter(Boolean);
-  for (const commit of commits) {
-    const paths = execFileSync("git", ["ls-tree", "-r", "--name-only", "-z", commit]).toString().split("\0").filter(Boolean);
-    for (const name of paths) check(name, execFileSync("git", ["show", commit + ":" + name], { maxBuffer: 8 * 1024 * 1024 }));
+  // История: имена проверяем одним списком, содержимое — git grep по всем
+  // ревизиям. Побайтовый разбор каждого blob слишком медленный на Windows.
+  const added = execFileSync("git", ["log", "--all", "--pretty=format:", "--name-only", "--diff-filter=A"])
+    .toString().split(/\r?\n/).filter(Boolean);
+  for (const name of new Set(added)) {
+    if (forbidden.test(name)) {
+      console.error(name + " · запрещённое имя в истории");
+      process.exitCode = 1;
+    }
+  }
+  const revisions = execFileSync("git", ["rev-list", "--all"]).toString().trim().split(/\s+/).filter(Boolean);
+  for (const [type, expression] of Object.entries(historyPatterns)) {
+    try {
+      const found = execFileSync("git", ["grep", "-I", "-n", "-E", "-e", expression, "--", ...revisions],
+        { stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+      if (found) {
+        console.error("история · " + type + " в " + found.split("\n")[0]);
+        process.exitCode = 1;
+      }
+    } catch (error) {
+      if (error.status !== 1) throw error; // 1 = совпадений нет
+    }
   }
 }
 if (!process.exitCode) console.log("Проверка локальных маркеров и состава прошла.");

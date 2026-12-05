@@ -1,3 +1,4 @@
+import { invalidReport, projectVehicleReport, readBoundedJson, reportTooLarge } from "./vehicle-report.js";
 import { CameraRelay } from "./camera.js";
 import { Q05Push } from "./push.js";
 
@@ -21,7 +22,73 @@ let lastPushProbe = null;
 const TOKEN = "q05demo";
 const VERSION_CODE = 312;
 const MANUAL_COMMAND_TTL = 1800;
+// Пределы защищают Durable Object от переполнения очередью и расписанием
+// при ошибке клиента или украденной сессии. Значения выше любых штатных сценариев.
+const MAX_QUEUE = 200;
+const MAX_TIMERS = 32;
+const BODY_LIMITS = new Map([
+  ["/api/schedule", 16384],
+  ["/api/sentry", 1024],
+  ["/api/admin/cert", 1024],
+  ["/api/push/subscribe", 8192],
+  ["/api/push/preferences", 8192],
+  ["/api/push/unsubscribe", 2048],
+  ["/api/push/test", 4096],
+]);
 const VERSION_NAME = "5.66";
+// Номер сборки PWA. Не связан с версией APK для OTA: страница сверяет его
+// отдельно от versionCode, иначе обновление приложения вызывало бы лишнюю
+// перезагрузку интерфейса.
+const PAGE_BUILD = 314;
+
+/** Часовой пояс владельца: IANA-идентификатор из Q05_TIMEZONE. */
+const DEFAULT_TIMEZONE = "Asia/Irkutsk";
+
+function timeZone(env) {
+  const value = typeof env.Q05_TIMEZONE === "string" ? env.Q05_TIMEZONE.trim() : "";
+  const candidate = value || DEFAULT_TIMEZONE;
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: candidate }).format(new Date());
+    return candidate;
+  } catch {
+    return "UTC";
+  }
+}
+
+/** Местные дата, время и день недели для расписания. */
+function localNow(env) {
+  const formatter = new Intl.DateTimeFormat("en-CA", {
+    timeZone: timeZone(env), year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", weekday: "short", hour12: false,
+  });
+  const parts = {};
+  for (const part of formatter.formatToParts(new Date())) parts[part.type] = part.value;
+  const days = { Sun: 7, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  return {
+    hh: parts.hour === "24" ? "00" : parts.hour,
+    mm: parts.minute,
+    iso: days[parts.weekday] || 1,
+    today: parts.year + "-" + parts.month + "-" + parts.day,
+  };
+}
+
+/** Подтверждённый SHA-256 APK; пусто — OTA запрещена. */
+function otaSha(env) {
+  const value = typeof env.Q05_OTA_SHA256 === "string" ? env.Q05_OTA_SHA256.trim().toLowerCase() : "";
+  return /^[a-f0-9]{64}$/.test(value) ? value : "";
+}
+
+function versionInfo(env) {
+  const code = Number(env.Q05_OTA_VERSION_CODE);
+  const name = env.Q05_OTA_VERSION_NAME;
+  return {
+    versionCode: Number.isInteger(code) && code > 0 && code <= 2147483647 ? code : VERSION_CODE,
+    versionName: typeof name === "string" && /^[0-9][A-Za-z0-9._-]{0,47}$/.test(name) ? name : VERSION_NAME,
+    pageBuild: PAGE_BUILD,
+    timezone: timeZone(env),
+    apkSha256: otaSha(env) || null,
+  };
+}
 const INSTALL_ASSETS = new Set([
   "/install",
   "/install/",
@@ -30,10 +97,42 @@ const INSTALL_ASSETS = new Set([
   "/app-icon-192.png",
   "/app-icon-512.png",
   "/manifest.webmanifest",
+  // Необязательный голосовой пакет: файлы не входят в поставку, но маршрут
+  // остаётся штатным, если владелец добавит их в server/web.
+  "/tts-pack-v1.part1",
+  "/tts-pack-v1.part2",
 ]);
 const WEB_SESSION_AGE = 30 * 24 * 60 * 60;
 const PAIR_CODE_AGE = 10 * 60;
 const PAIR_TOKEN = /^[a-f0-9]{64}$/;
+// Простое ограничение попыток входа в памяти изолята. Против распределённого
+// перебора дополнительно включайте Cloudflare Rate Limiting на /login и /pair.
+const LOGIN_LIMIT = 10;
+const LOGIN_WINDOW_MS = 5 * 60 * 1000;
+const loginAttempts = new Map();
+
+function clientKey(request) {
+  return request.headers.get("CF-Connecting-IP") || "local";
+}
+
+function loginBlocked(key) {
+  const now = Date.now();
+  const list = (loginAttempts.get(key) || []).filter(at => now - at < LOGIN_WINDOW_MS);
+  loginAttempts.set(key, list);
+  return list.length >= LOGIN_LIMIT;
+}
+
+function noteLoginFailure(key) {
+  const now = Date.now();
+  const list = (loginAttempts.get(key) || []).filter(at => now - at < LOGIN_WINDOW_MS);
+  list.push(now);
+  loginAttempts.set(key, list);
+  if (loginAttempts.size > 1000) loginAttempts.clear();
+}
+
+function clearLoginFailures(key) {
+  loginAttempts.delete(key);
+}
 
 function pairingToken() {
   return Array.from(crypto.getRandomValues(new Uint8Array(32)), byte => byte.toString(16).padStart(2, "0")).join("");
@@ -271,20 +370,30 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
     const local = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
-    const sandbox = !local && env.Q05_PROFILE === "https-sandbox" &&
-      url.protocol === "https:" && url.origin === env.Q05_PUBLIC_ORIGIN;
-    if (!local && !sandbox) {
+    const external = !local && url.protocol === "https:" && url.origin === env.Q05_PUBLIC_ORIGIN;
+    const sandbox = external && env.Q05_PROFILE === "https-sandbox";
+    const vehicle = external && env.Q05_PROFILE === "https-vehicle";
+    // Полный самостоятельный профиль: весь набор функций действующего Q05 Cloud.
+    const hosted = external && env.Q05_PROFILE === "selfhosted";
+    if (!local && !sandbox && !vehicle && !hosted) {
       return new Response("Окружение не разрешено конфигурацией Worker.", { status: 403 });
     }
+    const full = local || hosted;
     const method = request.method;
     const isRead = method === "GET" || method === "HEAD";
     const publicPage = /^\/(?:demo\/?|demo-manifest\.webmanifest|install\/?|install\.html)$/.test(path);
     const publicAsset = /^\/(?:app-icon-(?:192|512)\.png|apple-touch-icon\.png|logo-titanium\.png|manifest\.webmanifest|sw\.js|fonts\/roboto-(?:latin|cyrillic)\.woff2)$/.test(path);
-    const allowed = (isRead && (publicPage || publicAsset || path === "/" || path === "/index.html"))
-      || ((method === "GET" || method === "POST") && (path === "/login" || path === "/pair"))
-      || (method === "POST" && ["/api/pair/issue", "/api/pair/revoke", "/api/status"].includes(path))
-      || (method === "GET" && path === "/api/state");
-    if (!allowed) return new Response(null, { status: 404, headers: { "cache-control": "no-store" } });
+    // Урезанные профили стенда отдают только публичные страницы и телеметрию.
+    // Полный профиль повторяет маршрутизацию действующего Q05 Cloud, где
+    // доступ определяют проверки ролей ниже, а не список путей.
+    if (!full) {
+      const allowed = (isRead && (publicPage || publicAsset || path === "/" || path === "/index.html"))
+        || ((method === "GET" || method === "POST") && (path === "/login" || path === "/pair"))
+        || (method === "POST" && ["/api/pair/issue", "/api/pair/revoke", "/api/status"].includes(path))
+        || (method === "GET" && path === "/api/state")
+        || (vehicle && method === "GET" && path === "/api/poll");
+      if (!allowed) return new Response(null, { status: 404, headers: { "cache-control": "no-store" } });
+    }
     if (isRead && publicAsset && env.ASSETS) return env.ASSETS.fetch(request);
     if (isRead && ["/install", "/install/"].includes(path) && env.ASSETS) {
       return env.ASSETS.fetch(new Request(new URL("/install.html", url), request));
@@ -358,11 +467,33 @@ export default {
         return env.ASSETS.fetch(request);
       }
     }
+    if (vehicle) {
+      const keys = [env.Q05_ADMIN_KEY, env.Q05_DEVICE_TOKEN];
+      if (!keys.every(key => typeof key === "string" && /^[a-f0-9]{64}$/.test(key)) || keys[0] === keys[1]) {
+        return Response.json({ error: "vehicle_credentials_not_configured" }, {
+          status: 503, headers: { "cache-control": "no-store" },
+        });
+      }
+    }
+    // Самостоятельный профиль работает только с раздельными ключами и паролем
+    // владельца. Иначе он отказывает целиком, а не открывает урезанный доступ.
+    if (hosted) {
+      const adminKey = env.Q05_ADMIN_KEY;
+      const deviceKey = env.Q05_DEVICE_TOKEN;
+      const webPassword = env.Q05_WEB_PASSWORD;
+      if (![adminKey, deviceKey].every(key => typeof key === "string" && /^[a-f0-9]{64}$/.test(key))
+          || adminKey === deviceKey
+          || typeof webPassword !== "string" || webPassword.length < 32) {
+        return Response.json({ error: "hosted_credentials_not_configured" }, {
+          status: 503, headers: { "cache-control": "no-store" },
+        });
+      }
+    }
     const auth = request.headers.get("Authorization");
     const admin = typeof env.Q05_ADMIN_KEY === "string" && env.Q05_ADMIN_KEY.length >= 32
       && auth === "Bearer " + env.Q05_ADMIN_KEY;
     const password = env.Q05_WEB_PASSWORD;
-    const hasPassword = local && typeof password === "string" && password.length >= 32;
+    const hasPassword = full && typeof password === "string" && password.length >= 32;
     const now = Math.floor(Date.now() / 1000);
     const origin = request.headers.get("Origin");
     const site = request.headers.get("Sec-Fetch-Site");
@@ -398,7 +529,7 @@ export default {
         "set-cookie": `__Host-q05-pair=${token}; Max-Age=${WEB_SESSION_AGE}; Path=/; Secure; HttpOnly; SameSite=Lax`,
       }});
     }
-    if (path === "/login" && sandbox) {
+    if (path === "/login" && (sandbox || vehicle)) {
       return new Response("Для входа откройте одноразовую ссылку от администратора вашего стенда.", {
         status: method === "GET" ? 200 : 405,
         headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
@@ -407,10 +538,20 @@ export default {
     if (path === "/login") {
       if (request.method === "GET") return loginPage(false, streamTest);
       if (request.method !== "POST" || !sameOrigin || origin !== url.origin) return new Response(null, { status: 403 });
+      const limitKey = "login:" + clientKey(request);
+      if (loginBlocked(limitKey)) {
+        return new Response("Слишком много попыток. Повторите позже.", {
+          status: 429, headers: { "cache-control": "no-store", "retry-after": "300" },
+        });
+      }
       if (!hasPassword || !(request.headers.get("Content-Type") || "").startsWith("application/x-www-form-urlencoded")
           || Number(request.headers.get("Content-Length")) > 1024 || tooLarge(request, 1024)) return loginPage(true, streamTest);
       const form = new URLSearchParams((await request.text()).slice(0, 1025));
-      if (form.get("password") !== password) return loginPage(true, streamTest);
+      if (form.get("password") !== password) {
+        noteLoginFailure(limitKey);
+        return loginPage(true, streamTest);
+      }
+      clearLoginFailures(limitKey);
       const expires = now + WEB_SESSION_AGE;
       const signature = await webSessionSignature(password, expires);
       return new Response(null, { status: 303, headers: {
@@ -453,6 +594,9 @@ export default {
       request = new Request(request, { headers });
     }
     if (path === "/cron" || path.startsWith("/internal/")) return new Response(null, { status: 404 });
+    if (path === "/warmcfg.apk" && !otaSha(env)) {
+      return new Response("OTA не настроена", { status: 404, headers: { "cache-control": "no-store" } });
+    }
     if (!path.startsWith("/api/") && path !== "/" && path !== "/index.html" && env.ASSETS) {
       return env.ASSETS.fetch(request);
     }
@@ -464,6 +608,10 @@ export default {
     if (path === "/api/command" && tooLarge(request, 8192)) {
       return new Response(null, { status: 413 });
     }
+    const bodyLimit = BODY_LIMITS.get(path);
+    if (bodyLimit && method !== "GET" && method !== "HEAD" && tooLarge(request, bodyLimit)) {
+      return new Response(null, { status: 413 });
+    }
 
     // Телеметрию и очередь команд трогает только машина. Раньше сюда
     // проходили браузер и админ, то есть веб мог забрать команду у ГУ.
@@ -472,23 +620,35 @@ export default {
     }
 
     if (path === "/api/status") {
-      const raw = await request.text();
-      if (new TextEncoder().encode(raw).byteLength > 4096) {
-        return new Response(null, { status: 413 });
-      }
-      let sample;
-      try { sample = JSON.parse(raw); } catch { return new Response(null, { status: 400 }); }
-      const ranges = { soc: [0, 100], range: [0, 1500], cabin: [-50, 80] };
-      if (!sample || typeof sample !== "object" || Array.isArray(sample)
-          || Object.keys(sample).length !== Object.keys(ranges).length
-          || !Object.entries(ranges).every(([key, [min, max]]) =>
-            Number.isFinite(sample[key]) && sample[key] >= min && sample[key] <= max)) {
+      // Полный профиль принимает штатный отчёт ГУ целиком, как действующий
+      // Q05 Cloud. Урезанный стенд ограничен тремя полями имитатора, а профиль
+      // телеметрии пропускает только белый список полей.
+      const raw = await readBoundedJson(request, vehicle || full ? 65536 : 4096);
+      if (raw === reportTooLarge) return new Response(null, { status: 413 });
+      let sample = raw;
+      if (vehicle) {
+        sample = projectVehicleReport(raw);
+        if (sample === invalidReport) return new Response(null, { status: 400 });
+      } else if (!full) {
+        const ranges = { soc: [0, 100], range: [0, 1500], cabin: [-50, 80] };
+        if (!sample || typeof sample !== "object" || Array.isArray(sample)
+            || Object.keys(sample).length !== Object.keys(ranges).length
+            || !Object.entries(ranges).every(([key, [min, max]]) =>
+              Number.isFinite(sample[key]) && sample[key] >= min && sample[key] <= max)) {
+          return new Response(null, { status: 400 });
+        }
+      } else if (!sample || typeof sample !== "object" || Array.isArray(sample)) {
         return new Response(null, { status: 400 });
       }
       const headers = new Headers(request.headers);
       headers.delete("Content-Length");
       headers.set("Content-Type", "application/json");
       request = new Request(request.url, { method, headers, body: JSON.stringify(sample) });
+    }
+
+    // Профиль телеметрии принимает штатный опрос Android без выдачи команд.
+    if (vehicle && path === "/api/poll") {
+      return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
     }
 
     // Управление привязкой сборки: только админ-ключ.
@@ -594,10 +754,15 @@ export default {
     }
 
     // Главная страница отдаётся без кэширования: иначе телефон показывает
-    // старую копию после публикации.
+    // старую копию после публикации. Полный профиль отдаёт действующий
+    // интерфейс Q05 Cloud, урезанные профили — компактную панель телеметрии.
     if ((path === "/" || path === "/index.html") && env.ASSETS) {
-      const assetResponse = await env.ASSETS.fetch(new Request(new URL("/status.html", url), request));
-      return new Response(assetResponse.body, {
+      const asset = new URL(full ? "/index.html" : "/status.html", url);
+      if (!full && vehicle) asset.searchParams.set("mode", "vehicle");
+      const assetResponse = await env.ASSETS.fetch(new Request(asset, request));
+      const body = !full && vehicle && method !== "HEAD" ? (await assetResponse.text())
+        .replace('<html lang="ru">', '<html lang="ru" data-profile="vehicle">') : assetResponse.body;
+      return new Response(body, {
         status: assetResponse.status,
         headers: {
           "content-type": "text/html; charset=utf-8",
@@ -662,8 +827,8 @@ export default {
     }
 
     if (path === "/api/version") {
-      return new Response(JSON.stringify({ versionCode: VERSION_CODE, versionName: VERSION_NAME }), {
-        headers: { "content-type": "application/json; charset=utf-8" },
+      return new Response(JSON.stringify(versionInfo(env)), {
+        headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
       });
     }
     if (path === "/api/health/history" && request.method === "GET") {
@@ -944,8 +1109,9 @@ export class Q05 {
     }
 
     if (url.pathname === "/api/sentry" && request.method === "POST") {
-      let body = {};
-      try { body = await request.json(); } catch (e) {}
+      const parsed = await this.readBody(request, 1024);
+      if (parsed.tooLarge) return this.json(413, { error: "too_large" });
+      const body = parsed.body && typeof parsed.body === "object" ? parsed.body : {};
       const hours = Math.max(0, Math.min(72, Number(body.hours) || 0));
       const nowSec = Math.floor(Date.now() / 1000);
       this.data.sentryOffAt = hours > 0 ? nowSec + hours * 3600 : 0;
@@ -956,13 +1122,43 @@ export class Q05 {
 
     if (url.pathname === "/api/schedule") {
       if (request.method === "POST") {
-        let body = {};
-        try { body = await request.json(); } catch (e) {}
-        this.data.schedule = Array.isArray(body.timers) ? body.timers : [];
+        const parsed = await this.readBody(request, 16384);
+        if (parsed.tooLarge) return this.json(413, { error: "too_large" });
+        const body = parsed.body && typeof parsed.body === "object" ? parsed.body : {};
+        const timers = body && body.timers;
+        if (!Array.isArray(timers) || timers.length > MAX_TIMERS) {
+          return this.json(400, { error: "bad_schedule" });
+        }
+        const clean = [];
+        for (const timer of timers) {
+          if (!timer || typeof timer !== "object" || Array.isArray(timer)) return this.json(400, { error: "bad_timer" });
+          const time = String(timer.time || "");
+          const match = /^([01]?[0-9]|2[0-3]):([0-5][0-9])$/.exec(time);
+          const dur = Number(timer.dur);
+          const temp = Number(timer.temp);
+          if (typeof timer.on !== "boolean" || !match
+              || typeof timer.days !== "string" || !/^[1-7]{0,7}$/.test(timer.days)
+              || !Number.isFinite(dur) || dur < 5 || dur > 180
+              || !Number.isFinite(temp) || temp < 17.5 || temp > 32.5) {
+            return this.json(400, { error: "bad_timer" });
+          }
+          const entry = {
+            on: timer.on,
+            time: match[1].padStart(2, "0") + ":" + match[2],
+            days: timer.days,
+            dur: Math.round(dur),
+            temp: Math.round(temp * 2) / 2,
+          };
+          if (typeof timer.lastFired === "string" && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(timer.lastFired)) {
+            entry.lastFired = timer.lastFired;
+          }
+          clean.push(entry);
+        }
+        this.data.schedule = clean;
         this.event("Расписание сохранено");
         await this.save();
       }
-      return this.json(200, { timers: this.data.schedule });
+      return this.json(200, { timers: this.data.schedule || [] });
     }
 
 
@@ -981,7 +1177,11 @@ export class Q05 {
         return this.json(200, { certs: [], enforced: false });
       }
       let body = {};
-      try { body = await request.json(); } catch (e) {}
+      if (request.method !== "GET" && request.method !== "DELETE") {
+        const parsed = await this.readBody(request, 1024);
+        if (parsed.tooLarge) return this.json(413, { error: "too_large" });
+        body = parsed.body && typeof parsed.body === "object" ? parsed.body : {};
+      }
       const cert = String(body?.cert || "").trim().toLowerCase();
       if (!/^[0-9a-f]{64}$/.test(cert)) return this.json(400, { error: "bad_cert" });
       const certs = this.data.certs || [];
@@ -993,20 +1193,31 @@ export class Q05 {
     }
 
     if (url.pathname === "/api/command" && request.method === "POST") {
-      let body = {};
-      try {
-        body = await request.json();
-      } catch (e) {}
+      const parsed = await this.readBody(request, 8192);
+      if (parsed.tooLarge) return this.json(413, { error: "too_large" });
+      const body = parsed.body && typeof parsed.body === "object" ? parsed.body : {};
       const cmd = typeof body?.cmd === "string" ? body.cmd.trim() : "";
       if (!cmd) return this.json(400, { error: "empty cmd" });
       const admin = typeof this.adminKey === "string" && this.adminKey.length >= 32
         && request.headers.get("Authorization") === "Bearer " + this.adminKey;
       if (!isUserCommand(cmd) && !admin) return this.json(403, { error: "command_not_allowed" });
+      const idempotencyKey = request.headers.get("Idempotency-Key") || "";
+      if (/^[A-Za-z0-9_-]{8,64}$/.test(idempotencyKey)) {
+        const recent = (this.data.idempotent || []).find(entry => entry.key === idempotencyKey && now - entry.at < 600);
+        if (recent) {
+          const existing = (this.data.queue || []).find(item => item.id === recent.id);
+          return this.json(200, { queued: existing || { id: recent.id, cmd: recent.cmd }, duplicate: true });
+        }
+        this.data.idempotent = (this.data.idempotent || []).concat({ key: idempotencyKey, id: this.data.seq + 1, cmd, at: now }).slice(-20);
+      }
       this.data.seq += 1;
       const item = { id: this.data.seq, cmd, at: now, expiresAt: now + MANUAL_COMMAND_TTL };
       if (cmd === "sentry" || cmd === "sentry off") {
         item.sentryHours = cmd === "sentry" ? 24 : 0;
         this.data.queue = this.data.queue.filter(queued => queued.automatic || (queued.cmd !== "sentry" && queued.cmd !== "sentry off"));
+      }
+      if (this.data.queue.length >= MAX_QUEUE) {
+        return this.json(429, { error: "queue_full" });
       }
       if (admin) item.admin = true;
       this.data.queue.push(item);
@@ -1137,15 +1348,31 @@ export class Q05 {
     } catch (e) { }
   }
 
+  /** Автоматическая команда не должна переполнять очередь, если ГУ долго нет. */
+  pushAutomatic(item) {
+    if (this.data.queue.length >= MAX_QUEUE) {
+      this.event("Очередь заполнена — автоматическая команда пропущена");
+      return false;
+    }
+    this.data.queue.push(item);
+    return true;
+  }
+
+  /** Чтение JSON с реальным ограничением размера: Content-Length не всегда есть. */
+  async readBody(request, limit) {
+    const raw = await readBoundedJson(request, limit);
+    if (raw === reportTooLarge) return { tooLarge: true };
+    return { body: raw === invalidReport ? {} : raw };
+  }
+
   async cronTick() {
     this.appendNightPoint();
     const nowUtc = Date.now();
-    const local = new Date(nowUtc + 8 * 3600 * 1000);   // UTC+8, без перехода на летнее время
-    const hh = String(local.getUTCHours()).padStart(2, "0");
-    const mm = String(local.getUTCMinutes()).padStart(2, "0");
-    const iso = local.getUTCDay() === 0 ? 7 : local.getUTCDay();
-    const today = [local.getUTCFullYear(), String(local.getUTCMonth() + 1).padStart(2, "0"),
-      String(local.getUTCDate()).padStart(2, "0")].join("-");
+    const local = localNow(this.env);
+    const hh = local.hh;
+    const mm = local.mm;
+    const iso = local.iso;
+    const today = local.today;
     const nowSec = Math.floor(nowUtc / 1000);
     let fired = null, stopped = false;
 
@@ -1153,7 +1380,7 @@ export class Q05 {
     if (this.data.sentryOffAt && nowSec >= this.data.sentryOffAt) {
       this.data.sentryOffAt = 0;
       this.data.seq += 1;
-      this.data.queue.push({ id: this.data.seq, cmd: "sentry off", at: nowSec, automatic: true });
+      this.pushAutomatic({ id: this.data.seq, cmd: "sentry off", at: nowSec, automatic: true });
       this.event("Отключение охраны в очереди — истекло заданное время");
       stopped = true;
     }
@@ -1171,7 +1398,7 @@ export class Q05 {
       } else if (nowSec >= this.data.offAt) {
         this.data.offAt = 0;
         this.data.seq += 1;
-        this.data.queue.push({ id: this.data.seq, cmd: "climate off", at: nowSec, expiresAt: nowSec + 5400 });
+        this.pushAutomatic({ id: this.data.seq, cmd: "climate off", at: nowSec, expiresAt: nowSec + 5400 });
         this.event("Расписание: отключение климата в очереди");
         stopped = true;
       }
@@ -1182,13 +1409,15 @@ export class Q05 {
       if (String(t.time) !== hh + ":" + mm) continue;
       if (!String(t.days || "").includes(String(iso))) continue;
       if (t.lastFired === today) continue;
-      t.lastFired = today;
-      this.data.seq += 1;
       const mins = Math.max(5, Math.min(180, Number(t.dur) || 30));
       const requestedTemp = Number(t.temp || 22);
       const temp = Number.isFinite(requestedTemp) ? Math.max(17.5, Math.min(32.5, requestedTemp)) : 22;
-      this.data.queue.push({ id: this.data.seq, cmd: "climate on " + temp, at: nowSec,
-        expiresAt: nowSec + Math.min(5400, mins * 60), climateMinutes: mins });
+      this.data.seq += 1;
+      if (!this.pushAutomatic({ id: this.data.seq, cmd: "climate on " + temp, at: nowSec,
+          expiresAt: nowSec + Math.min(5400, mins * 60), climateMinutes: mins })) {
+        continue;
+      }
+      t.lastFired = today;
       const tempLabel = temp === 17.5 ? "MIN" : temp === 32.5 ? "MAX" : temp + "°";
       this.event("Расписание: запуск климата в очереди на " + tempLabel + ", " + mins + " мин");
       fired = t.time;

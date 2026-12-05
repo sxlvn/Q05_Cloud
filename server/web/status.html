@@ -23,13 +23,17 @@
       <dt>Заряд</dt><dd id="soc">—</dd>
       <dt>Запас хода</dt><dd id="range">—</dd>
       <dt>Температура в салоне</dt><dd id="cabin">—</dd>
+      <dt>Температура снаружи</dt><dd id="outside">—</dd>
+      <dt>Лимит зарядки</dt><dd id="chargeLimit">—</dd>
+      <dt>Версия Android</dt><dd id="appBuild">—</dd>
       <dt>Время отчёта</dt><dd id="updated">—</dd>
     </dl>
     <nav><a href="/demo">Демо интерфейса</a><a href="/install">О стенде</a></nav>
   </main>
   <script>
     const message = document.getElementById("message");
-    const fields = { soc: "%", range: " км", cabin: " °C" };
+    const vehicle = document.documentElement.dataset.profile === "vehicle";
+    const fields = { soc: "%", range: " км", cabin: " °C", outside: " °C", chargeLimit: "%", appBuild: "" };
     async function refresh() {
       try {
         const response = await fetch("/api/state", { cache: "no-store" });
@@ -45,7 +49,7 @@
         const at = Number.isFinite(state?.at) ? new Date(state.at * 1000) : null;
         document.getElementById("updated").textContent = at ? at.toLocaleString("ru") : "—";
         message.textContent = !at ? "Отчётов пока нет" :
-          Date.now() - at.getTime() > 90000 ? "Последний отчёт старше 90 секунд" : "Получен отчёт имитатора";
+          Date.now() - at.getTime() > 90000 ? "Последний отчёт старше 90 секунд" : vehicle ? "Получен отчёт головного устройства" : "Получен отчёт имитатора";
       } catch {
         message.textContent = "Связь с Worker потеряна. На экране остаётся последний отчёт.";
       } finally {

@@ -1,0 +1,2809 @@
+[
+  {
+    "file": "chg_000.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 0 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_001.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 1 процент.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_002.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 2 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_003.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 3 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_004.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 4 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_005.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 5 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_006.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 6 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_007.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 7 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_008.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 8 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_009.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 9 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_010.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 10 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_011.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 11 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_012.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 12 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_013.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 13 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_014.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 14 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_015.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 15 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_016.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 16 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_017.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 17 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_018.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 18 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_019.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 19 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_020.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 20 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_021.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 21 процент.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_022.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 22 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_023.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 23 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_024.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 24 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_025.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 25 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_026.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 26 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_027.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 27 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_028.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 28 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_029.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 29 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_030.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 30 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_031.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 31 процент.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_032.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 32 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_033.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 33 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_034.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 34 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_035.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 35 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_036.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 36 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_037.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 37 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_038.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 38 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_039.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 39 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_040.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 40 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_041.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 41 процент.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_042.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 42 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_043.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 43 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_044.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 44 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_045.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 45 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_046.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 46 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_047.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 47 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_048.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 48 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_049.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 49 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_050.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 50 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_051.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 51 процент.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_052.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 52 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_053.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 53 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_054.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 54 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_055.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 55 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_056.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 56 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_057.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 57 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_058.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 58 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_059.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 59 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_060.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 60 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_061.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 61 процент.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_062.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 62 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_063.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 63 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_064.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 64 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_065.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 65 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_066.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 66 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_067.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 67 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_068.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 68 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_069.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 69 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_070.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 70 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_071.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 71 процент.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_072.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 72 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_073.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 73 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_074.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 74 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_075.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 75 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_076.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 76 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_077.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 77 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_078.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 78 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_079.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 79 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_080.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 80 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_081.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 81 процент.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_082.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 82 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_083.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 83 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_084.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 84 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_085.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 85 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_086.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 86 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_087.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 87 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_088.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 88 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_089.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 89 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_090.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 90 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_091.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 91 процент.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_092.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 92 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_093.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 93 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_094.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 94 процента.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_095.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 95 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_096.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 96 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_097.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 97 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_098.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 98 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_099.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 99 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "chg_100.wav",
+    "event": "charge:plug/end/cut",
+    "text": "Заряд 100 процентов.",
+    "required": "optional",
+    "note": "Заряд после события; отсутствие допускает TTS-фолбэк"
+  },
+  {
+    "file": "cut.wav",
+    "event": "charge:cut",
+    "text": "Зарядка остановлена.",
+    "required": "base",
+    "note": "Остановка без достижения лимита"
+  },
+  {
+    "file": "door_fl.wav",
+    "event": "warning:door",
+    "text": "Открыта передняя левая дверь.",
+    "required": "warning",
+    "note": "Только салон"
+  },
+  {
+    "file": "door_fr.wav",
+    "event": "warning:door",
+    "text": "Открыта передняя правая дверь.",
+    "required": "warning",
+    "note": "Только салон"
+  },
+  {
+    "file": "door_rl.wav",
+    "event": "warning:door",
+    "text": "Открыта задняя левая дверь.",
+    "required": "warning",
+    "note": "Только салон"
+  },
+  {
+    "file": "door_rr.wav",
+    "event": "warning:door",
+    "text": "Открыта задняя правая дверь.",
+    "required": "warning",
+    "note": "Только салон"
+  },
+  {
+    "file": "end.wav",
+    "event": "charge:end",
+    "text": "Зарядка завершена.",
+    "required": "base",
+    "note": "Завершение зарядки"
+  },
+  {
+    "file": "left_001.wav",
+    "event": "charge:start",
+    "text": "До окончания 1 минута.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_002.wav",
+    "event": "charge:start",
+    "text": "До окончания 2 минуты.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_003.wav",
+    "event": "charge:start",
+    "text": "До окончания 3 минуты.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_004.wav",
+    "event": "charge:start",
+    "text": "До окончания 4 минуты.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_005.wav",
+    "event": "charge:start",
+    "text": "До окончания 5 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_006.wav",
+    "event": "charge:start",
+    "text": "До окончания 6 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_007.wav",
+    "event": "charge:start",
+    "text": "До окончания 7 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_008.wav",
+    "event": "charge:start",
+    "text": "До окончания 8 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_009.wav",
+    "event": "charge:start",
+    "text": "До окончания 9 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_010.wav",
+    "event": "charge:start",
+    "text": "До окончания 10 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_011.wav",
+    "event": "charge:start",
+    "text": "До окончания 11 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_012.wav",
+    "event": "charge:start",
+    "text": "До окончания 12 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_013.wav",
+    "event": "charge:start",
+    "text": "До окончания 13 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_014.wav",
+    "event": "charge:start",
+    "text": "До окончания 14 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_015.wav",
+    "event": "charge:start",
+    "text": "До окончания 15 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_016.wav",
+    "event": "charge:start",
+    "text": "До окончания 16 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_017.wav",
+    "event": "charge:start",
+    "text": "До окончания 17 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_018.wav",
+    "event": "charge:start",
+    "text": "До окончания 18 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_019.wav",
+    "event": "charge:start",
+    "text": "До окончания 19 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_020.wav",
+    "event": "charge:start",
+    "text": "До окончания 20 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_021.wav",
+    "event": "charge:start",
+    "text": "До окончания 21 минута.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_022.wav",
+    "event": "charge:start",
+    "text": "До окончания 22 минуты.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_023.wav",
+    "event": "charge:start",
+    "text": "До окончания 23 минуты.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_024.wav",
+    "event": "charge:start",
+    "text": "До окончания 24 минуты.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_025.wav",
+    "event": "charge:start",
+    "text": "До окончания 25 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_026.wav",
+    "event": "charge:start",
+    "text": "До окончания 26 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_027.wav",
+    "event": "charge:start",
+    "text": "До окончания 27 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_028.wav",
+    "event": "charge:start",
+    "text": "До окончания 28 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_029.wav",
+    "event": "charge:start",
+    "text": "До окончания 29 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_030.wav",
+    "event": "charge:start",
+    "text": "До окончания 30 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_031.wav",
+    "event": "charge:start",
+    "text": "До окончания 31 минута.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_032.wav",
+    "event": "charge:start",
+    "text": "До окончания 32 минуты.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_033.wav",
+    "event": "charge:start",
+    "text": "До окончания 33 минуты.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_034.wav",
+    "event": "charge:start",
+    "text": "До окончания 34 минуты.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_035.wav",
+    "event": "charge:start",
+    "text": "До окончания 35 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_036.wav",
+    "event": "charge:start",
+    "text": "До окончания 36 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_037.wav",
+    "event": "charge:start",
+    "text": "До окончания 37 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_038.wav",
+    "event": "charge:start",
+    "text": "До окончания 38 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_039.wav",
+    "event": "charge:start",
+    "text": "До окончания 39 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_040.wav",
+    "event": "charge:start",
+    "text": "До окончания 40 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_041.wav",
+    "event": "charge:start",
+    "text": "До окончания 41 минута.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_042.wav",
+    "event": "charge:start",
+    "text": "До окончания 42 минуты.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_043.wav",
+    "event": "charge:start",
+    "text": "До окончания 43 минуты.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_044.wav",
+    "event": "charge:start",
+    "text": "До окончания 44 минуты.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_045.wav",
+    "event": "charge:start",
+    "text": "До окончания 45 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_046.wav",
+    "event": "charge:start",
+    "text": "До окончания 46 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_047.wav",
+    "event": "charge:start",
+    "text": "До окончания 47 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_048.wav",
+    "event": "charge:start",
+    "text": "До окончания 48 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_049.wav",
+    "event": "charge:start",
+    "text": "До окончания 49 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_050.wav",
+    "event": "charge:start",
+    "text": "До окончания 50 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_051.wav",
+    "event": "charge:start",
+    "text": "До окончания 51 минута.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_052.wav",
+    "event": "charge:start",
+    "text": "До окончания 52 минуты.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_053.wav",
+    "event": "charge:start",
+    "text": "До окончания 53 минуты.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_054.wav",
+    "event": "charge:start",
+    "text": "До окончания 54 минуты.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_055.wav",
+    "event": "charge:start",
+    "text": "До окончания 55 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_056.wav",
+    "event": "charge:start",
+    "text": "До окончания 56 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_057.wav",
+    "event": "charge:start",
+    "text": "До окончания 57 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_058.wav",
+    "event": "charge:start",
+    "text": "До окончания 58 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_059.wav",
+    "event": "charge:start",
+    "text": "До окончания 59 минут.",
+    "required": "optional",
+    "note": "Осталось меньше часа"
+  },
+  {
+    "file": "left_h1.wav",
+    "event": "charge:start",
+    "text": "До окончания 1 час.",
+    "required": "optional",
+    "note": "Осталось целое число часов"
+  },
+  {
+    "file": "left_h10.wav",
+    "event": "charge:start",
+    "text": "До окончания 10 часов.",
+    "required": "optional",
+    "note": "Осталось целое число часов"
+  },
+  {
+    "file": "left_h11.wav",
+    "event": "charge:start",
+    "text": "До окончания 11 часов.",
+    "required": "optional",
+    "note": "Осталось целое число часов"
+  },
+  {
+    "file": "left_h12.wav",
+    "event": "charge:start",
+    "text": "До окончания 12 часов.",
+    "required": "optional",
+    "note": "Осталось целое число часов"
+  },
+  {
+    "file": "left_h13.wav",
+    "event": "charge:start",
+    "text": "До окончания 13 часов.",
+    "required": "optional",
+    "note": "Осталось целое число часов"
+  },
+  {
+    "file": "left_h14.wav",
+    "event": "charge:start",
+    "text": "До окончания 14 часов.",
+    "required": "optional",
+    "note": "Осталось целое число часов"
+  },
+  {
+    "file": "left_h15.wav",
+    "event": "charge:start",
+    "text": "До окончания 15 часов.",
+    "required": "optional",
+    "note": "Осталось целое число часов"
+  },
+  {
+    "file": "left_h2.wav",
+    "event": "charge:start",
+    "text": "До окончания 2 часа.",
+    "required": "optional",
+    "note": "Осталось целое число часов"
+  },
+  {
+    "file": "left_h3.wav",
+    "event": "charge:start",
+    "text": "До окончания 3 часа.",
+    "required": "optional",
+    "note": "Осталось целое число часов"
+  },
+  {
+    "file": "left_h4.wav",
+    "event": "charge:start",
+    "text": "До окончания 4 часа.",
+    "required": "optional",
+    "note": "Осталось целое число часов"
+  },
+  {
+    "file": "left_h5.wav",
+    "event": "charge:start",
+    "text": "До окончания 5 часов.",
+    "required": "optional",
+    "note": "Осталось целое число часов"
+  },
+  {
+    "file": "left_h6.wav",
+    "event": "charge:start",
+    "text": "До окончания 6 часов.",
+    "required": "optional",
+    "note": "Осталось целое число часов"
+  },
+  {
+    "file": "left_h7.wav",
+    "event": "charge:start",
+    "text": "До окончания 7 часов.",
+    "required": "optional",
+    "note": "Осталось целое число часов"
+  },
+  {
+    "file": "left_h8.wav",
+    "event": "charge:start",
+    "text": "До окончания 8 часов.",
+    "required": "optional",
+    "note": "Осталось целое число часов"
+  },
+  {
+    "file": "left_h9.wav",
+    "event": "charge:start",
+    "text": "До окончания 9 часов.",
+    "required": "optional",
+    "note": "Осталось целое число часов"
+  },
+  {
+    "file": "left_more.wav",
+    "event": "charge:start",
+    "text": "До окончания больше пяти часов.",
+    "required": "fallback",
+    "note": "Запасная фраза, если точного набора left_h нет"
+  },
+  {
+    "file": "lim_050.wav",
+    "event": "charge:start",
+    "text": "Лимит 50 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_051.wav",
+    "event": "charge:start",
+    "text": "Лимит 51 процент.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_052.wav",
+    "event": "charge:start",
+    "text": "Лимит 52 процента.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_053.wav",
+    "event": "charge:start",
+    "text": "Лимит 53 процента.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_054.wav",
+    "event": "charge:start",
+    "text": "Лимит 54 процента.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_055.wav",
+    "event": "charge:start",
+    "text": "Лимит 55 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_056.wav",
+    "event": "charge:start",
+    "text": "Лимит 56 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_057.wav",
+    "event": "charge:start",
+    "text": "Лимит 57 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_058.wav",
+    "event": "charge:start",
+    "text": "Лимит 58 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_059.wav",
+    "event": "charge:start",
+    "text": "Лимит 59 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_060.wav",
+    "event": "charge:start",
+    "text": "Лимит 60 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_061.wav",
+    "event": "charge:start",
+    "text": "Лимит 61 процент.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_062.wav",
+    "event": "charge:start",
+    "text": "Лимит 62 процента.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_063.wav",
+    "event": "charge:start",
+    "text": "Лимит 63 процента.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_064.wav",
+    "event": "charge:start",
+    "text": "Лимит 64 процента.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_065.wav",
+    "event": "charge:start",
+    "text": "Лимит 65 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_066.wav",
+    "event": "charge:start",
+    "text": "Лимит 66 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_067.wav",
+    "event": "charge:start",
+    "text": "Лимит 67 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_068.wav",
+    "event": "charge:start",
+    "text": "Лимит 68 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_069.wav",
+    "event": "charge:start",
+    "text": "Лимит 69 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_070.wav",
+    "event": "charge:start",
+    "text": "Лимит 70 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_071.wav",
+    "event": "charge:start",
+    "text": "Лимит 71 процент.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_072.wav",
+    "event": "charge:start",
+    "text": "Лимит 72 процента.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_073.wav",
+    "event": "charge:start",
+    "text": "Лимит 73 процента.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_074.wav",
+    "event": "charge:start",
+    "text": "Лимит 74 процента.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_075.wav",
+    "event": "charge:start",
+    "text": "Лимит 75 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_076.wav",
+    "event": "charge:start",
+    "text": "Лимит 76 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_077.wav",
+    "event": "charge:start",
+    "text": "Лимит 77 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_078.wav",
+    "event": "charge:start",
+    "text": "Лимит 78 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_079.wav",
+    "event": "charge:start",
+    "text": "Лимит 79 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_080.wav",
+    "event": "charge:start",
+    "text": "Лимит 80 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_081.wav",
+    "event": "charge:start",
+    "text": "Лимит 81 процент.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_082.wav",
+    "event": "charge:start",
+    "text": "Лимит 82 процента.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_083.wav",
+    "event": "charge:start",
+    "text": "Лимит 83 процента.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_084.wav",
+    "event": "charge:start",
+    "text": "Лимит 84 процента.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_085.wav",
+    "event": "charge:start",
+    "text": "Лимит 85 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_086.wav",
+    "event": "charge:start",
+    "text": "Лимит 86 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_087.wav",
+    "event": "charge:start",
+    "text": "Лимит 87 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_088.wav",
+    "event": "charge:start",
+    "text": "Лимит 88 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_089.wav",
+    "event": "charge:start",
+    "text": "Лимит 89 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_090.wav",
+    "event": "charge:start",
+    "text": "Лимит 90 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_091.wav",
+    "event": "charge:start",
+    "text": "Лимит 91 процент.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_092.wav",
+    "event": "charge:start",
+    "text": "Лимит 92 процента.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_093.wav",
+    "event": "charge:start",
+    "text": "Лимит 93 процента.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_094.wav",
+    "event": "charge:start",
+    "text": "Лимит 94 процента.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_095.wav",
+    "event": "charge:start",
+    "text": "Лимит 95 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_096.wav",
+    "event": "charge:start",
+    "text": "Лимит 96 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_097.wav",
+    "event": "charge:start",
+    "text": "Лимит 97 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_098.wav",
+    "event": "charge:start",
+    "text": "Лимит 98 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_099.wav",
+    "event": "charge:start",
+    "text": "Лимит 99 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "lim_100.wav",
+    "event": "charge:start",
+    "text": "Лимит 100 процентов.",
+    "required": "optional",
+    "note": "Лимит заряда 50–100%"
+  },
+  {
+    "file": "num_000.wav",
+    "event": "reserved",
+    "text": "0",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_001.wav",
+    "event": "reserved",
+    "text": "1",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_002.wav",
+    "event": "reserved",
+    "text": "2",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_003.wav",
+    "event": "reserved",
+    "text": "3",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_004.wav",
+    "event": "reserved",
+    "text": "4",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_005.wav",
+    "event": "reserved",
+    "text": "5",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_006.wav",
+    "event": "reserved",
+    "text": "6",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_007.wav",
+    "event": "reserved",
+    "text": "7",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_008.wav",
+    "event": "reserved",
+    "text": "8",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_009.wav",
+    "event": "reserved",
+    "text": "9",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_010.wav",
+    "event": "reserved",
+    "text": "10",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_011.wav",
+    "event": "reserved",
+    "text": "11",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_012.wav",
+    "event": "reserved",
+    "text": "12",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_013.wav",
+    "event": "reserved",
+    "text": "13",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_014.wav",
+    "event": "reserved",
+    "text": "14",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_015.wav",
+    "event": "reserved",
+    "text": "15",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_016.wav",
+    "event": "reserved",
+    "text": "16",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_017.wav",
+    "event": "reserved",
+    "text": "17",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_018.wav",
+    "event": "reserved",
+    "text": "18",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_019.wav",
+    "event": "reserved",
+    "text": "19",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_020.wav",
+    "event": "reserved",
+    "text": "20",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_021.wav",
+    "event": "reserved",
+    "text": "21",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_022.wav",
+    "event": "reserved",
+    "text": "22",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_023.wav",
+    "event": "reserved",
+    "text": "23",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_024.wav",
+    "event": "reserved",
+    "text": "24",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_025.wav",
+    "event": "reserved",
+    "text": "25",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_026.wav",
+    "event": "reserved",
+    "text": "26",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_027.wav",
+    "event": "reserved",
+    "text": "27",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_028.wav",
+    "event": "reserved",
+    "text": "28",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_029.wav",
+    "event": "reserved",
+    "text": "29",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_030.wav",
+    "event": "reserved",
+    "text": "30",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_031.wav",
+    "event": "reserved",
+    "text": "31",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_032.wav",
+    "event": "reserved",
+    "text": "32",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_033.wav",
+    "event": "reserved",
+    "text": "33",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_034.wav",
+    "event": "reserved",
+    "text": "34",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_035.wav",
+    "event": "reserved",
+    "text": "35",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_036.wav",
+    "event": "reserved",
+    "text": "36",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_037.wav",
+    "event": "reserved",
+    "text": "37",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_038.wav",
+    "event": "reserved",
+    "text": "38",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_039.wav",
+    "event": "reserved",
+    "text": "39",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_040.wav",
+    "event": "reserved",
+    "text": "40",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_041.wav",
+    "event": "reserved",
+    "text": "41",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_042.wav",
+    "event": "reserved",
+    "text": "42",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_043.wav",
+    "event": "reserved",
+    "text": "43",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_044.wav",
+    "event": "reserved",
+    "text": "44",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_045.wav",
+    "event": "reserved",
+    "text": "45",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_046.wav",
+    "event": "reserved",
+    "text": "46",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_047.wav",
+    "event": "reserved",
+    "text": "47",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_048.wav",
+    "event": "reserved",
+    "text": "48",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_049.wav",
+    "event": "reserved",
+    "text": "49",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_050.wav",
+    "event": "reserved",
+    "text": "50",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_051.wav",
+    "event": "reserved",
+    "text": "51",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_052.wav",
+    "event": "reserved",
+    "text": "52",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_053.wav",
+    "event": "reserved",
+    "text": "53",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_054.wav",
+    "event": "reserved",
+    "text": "54",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_055.wav",
+    "event": "reserved",
+    "text": "55",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_056.wav",
+    "event": "reserved",
+    "text": "56",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_057.wav",
+    "event": "reserved",
+    "text": "57",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_058.wav",
+    "event": "reserved",
+    "text": "58",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_059.wav",
+    "event": "reserved",
+    "text": "59",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_060.wav",
+    "event": "reserved",
+    "text": "60",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_061.wav",
+    "event": "reserved",
+    "text": "61",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_062.wav",
+    "event": "reserved",
+    "text": "62",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_063.wav",
+    "event": "reserved",
+    "text": "63",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_064.wav",
+    "event": "reserved",
+    "text": "64",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_065.wav",
+    "event": "reserved",
+    "text": "65",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_066.wav",
+    "event": "reserved",
+    "text": "66",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_067.wav",
+    "event": "reserved",
+    "text": "67",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_068.wav",
+    "event": "reserved",
+    "text": "68",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_069.wav",
+    "event": "reserved",
+    "text": "69",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_070.wav",
+    "event": "reserved",
+    "text": "70",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_071.wav",
+    "event": "reserved",
+    "text": "71",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_072.wav",
+    "event": "reserved",
+    "text": "72",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_073.wav",
+    "event": "reserved",
+    "text": "73",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_074.wav",
+    "event": "reserved",
+    "text": "74",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_075.wav",
+    "event": "reserved",
+    "text": "75",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_076.wav",
+    "event": "reserved",
+    "text": "76",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_077.wav",
+    "event": "reserved",
+    "text": "77",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_078.wav",
+    "event": "reserved",
+    "text": "78",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_079.wav",
+    "event": "reserved",
+    "text": "79",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_080.wav",
+    "event": "reserved",
+    "text": "80",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_081.wav",
+    "event": "reserved",
+    "text": "81",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_082.wav",
+    "event": "reserved",
+    "text": "82",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_083.wav",
+    "event": "reserved",
+    "text": "83",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_084.wav",
+    "event": "reserved",
+    "text": "84",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_085.wav",
+    "event": "reserved",
+    "text": "85",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_086.wav",
+    "event": "reserved",
+    "text": "86",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_087.wav",
+    "event": "reserved",
+    "text": "87",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_088.wav",
+    "event": "reserved",
+    "text": "88",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_089.wav",
+    "event": "reserved",
+    "text": "89",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_090.wav",
+    "event": "reserved",
+    "text": "90",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_091.wav",
+    "event": "reserved",
+    "text": "91",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_092.wav",
+    "event": "reserved",
+    "text": "92",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_093.wav",
+    "event": "reserved",
+    "text": "93",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_094.wav",
+    "event": "reserved",
+    "text": "94",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_095.wav",
+    "event": "reserved",
+    "text": "95",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_096.wav",
+    "event": "reserved",
+    "text": "96",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_097.wav",
+    "event": "reserved",
+    "text": "97",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_098.wav",
+    "event": "reserved",
+    "text": "98",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_099.wav",
+    "event": "reserved",
+    "text": "99",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "num_100.wav",
+    "event": "reserved",
+    "text": "100",
+    "required": "optional",
+    "note": "В текущем Clips.forEvent не используется; можно не создавать"
+  },
+  {
+    "file": "plug.wav",
+    "event": "charge:plug",
+    "text": "Пистолет подключён.",
+    "required": "base",
+    "note": "Начало фразы о подключении пистолета"
+  },
+  {
+    "file": "rest_001.wav",
+    "event": "charge:start",
+    "text": "1 минута.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_002.wav",
+    "event": "charge:start",
+    "text": "2 минуты.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_003.wav",
+    "event": "charge:start",
+    "text": "3 минуты.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_004.wav",
+    "event": "charge:start",
+    "text": "4 минуты.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_005.wav",
+    "event": "charge:start",
+    "text": "5 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_006.wav",
+    "event": "charge:start",
+    "text": "6 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_007.wav",
+    "event": "charge:start",
+    "text": "7 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_008.wav",
+    "event": "charge:start",
+    "text": "8 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_009.wav",
+    "event": "charge:start",
+    "text": "9 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_010.wav",
+    "event": "charge:start",
+    "text": "10 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_011.wav",
+    "event": "charge:start",
+    "text": "11 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_012.wav",
+    "event": "charge:start",
+    "text": "12 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_013.wav",
+    "event": "charge:start",
+    "text": "13 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_014.wav",
+    "event": "charge:start",
+    "text": "14 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_015.wav",
+    "event": "charge:start",
+    "text": "15 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_016.wav",
+    "event": "charge:start",
+    "text": "16 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_017.wav",
+    "event": "charge:start",
+    "text": "17 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_018.wav",
+    "event": "charge:start",
+    "text": "18 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_019.wav",
+    "event": "charge:start",
+    "text": "19 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_020.wav",
+    "event": "charge:start",
+    "text": "20 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_021.wav",
+    "event": "charge:start",
+    "text": "21 минута.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_022.wav",
+    "event": "charge:start",
+    "text": "22 минуты.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_023.wav",
+    "event": "charge:start",
+    "text": "23 минуты.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_024.wav",
+    "event": "charge:start",
+    "text": "24 минуты.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_025.wav",
+    "event": "charge:start",
+    "text": "25 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_026.wav",
+    "event": "charge:start",
+    "text": "26 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_027.wav",
+    "event": "charge:start",
+    "text": "27 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_028.wav",
+    "event": "charge:start",
+    "text": "28 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_029.wav",
+    "event": "charge:start",
+    "text": "29 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_030.wav",
+    "event": "charge:start",
+    "text": "30 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_031.wav",
+    "event": "charge:start",
+    "text": "31 минута.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_032.wav",
+    "event": "charge:start",
+    "text": "32 минуты.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_033.wav",
+    "event": "charge:start",
+    "text": "33 минуты.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_034.wav",
+    "event": "charge:start",
+    "text": "34 минуты.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_035.wav",
+    "event": "charge:start",
+    "text": "35 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_036.wav",
+    "event": "charge:start",
+    "text": "36 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_037.wav",
+    "event": "charge:start",
+    "text": "37 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_038.wav",
+    "event": "charge:start",
+    "text": "38 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_039.wav",
+    "event": "charge:start",
+    "text": "39 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_040.wav",
+    "event": "charge:start",
+    "text": "40 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_041.wav",
+    "event": "charge:start",
+    "text": "41 минута.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_042.wav",
+    "event": "charge:start",
+    "text": "42 минуты.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_043.wav",
+    "event": "charge:start",
+    "text": "43 минуты.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_044.wav",
+    "event": "charge:start",
+    "text": "44 минуты.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_045.wav",
+    "event": "charge:start",
+    "text": "45 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_046.wav",
+    "event": "charge:start",
+    "text": "46 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_047.wav",
+    "event": "charge:start",
+    "text": "47 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_048.wav",
+    "event": "charge:start",
+    "text": "48 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_049.wav",
+    "event": "charge:start",
+    "text": "49 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_050.wav",
+    "event": "charge:start",
+    "text": "50 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_051.wav",
+    "event": "charge:start",
+    "text": "51 минута.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_052.wav",
+    "event": "charge:start",
+    "text": "52 минуты.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_053.wav",
+    "event": "charge:start",
+    "text": "53 минуты.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_054.wav",
+    "event": "charge:start",
+    "text": "54 минуты.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_055.wav",
+    "event": "charge:start",
+    "text": "55 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_056.wav",
+    "event": "charge:start",
+    "text": "56 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_057.wav",
+    "event": "charge:start",
+    "text": "57 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_058.wav",
+    "event": "charge:start",
+    "text": "58 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "rest_059.wav",
+    "event": "charge:start",
+    "text": "59 минут.",
+    "required": "optional",
+    "note": "Минуты после часов"
+  },
+  {
+    "file": "start.wav",
+    "event": "charge:start",
+    "text": "Зарядка началась.",
+    "required": "base",
+    "note": "Начало фразы о старте зарядки"
+  },
+  {
+    "file": "test.wav",
+    "event": "test",
+    "text": "Проверка озвучки.",
+    "required": "optional",
+    "note": "Кнопка проверки звука"
+  },
+  {
+    "file": "tire_fl.wav",
+    "event": "warning:tire",
+    "text": "Низкое давление: переднее левое колесо.",
+    "required": "warning",
+    "note": "Только салон"
+  },
+  {
+    "file": "tire_fr.wav",
+    "event": "warning:tire",
+    "text": "Низкое давление: переднее правое колесо.",
+    "required": "warning",
+    "note": "Только салон"
+  },
+  {
+    "file": "tire_rl.wav",
+    "event": "warning:tire",
+    "text": "Низкое давление: заднее левое колесо.",
+    "required": "warning",
+    "note": "Только салон"
+  },
+  {
+    "file": "tire_rr.wav",
+    "event": "warning:tire",
+    "text": "Низкое давление: заднее правое колесо.",
+    "required": "warning",
+    "note": "Только салон"
+  },
+  {
+    "file": "trunk.wav",
+    "event": "warning:trunk",
+    "text": "Багажник открыт.",
+    "required": "warning",
+    "note": "Только салон"
+  }
+]

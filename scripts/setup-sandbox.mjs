@@ -1,7 +1,8 @@
 import { randomBytes } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 
-const [account, subdomain, name] = process.argv.slice(2);
+const [account, subdomain, name, profile = "https-sandbox"] = process.argv.slice(2);
+if (!["https-sandbox", "https-vehicle"].includes(profile)) throw new Error("Неизвестный профиль Worker");
 const label = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 if (!/^[a-f0-9]{32}$/.test(account ?? "") || !label.test(subdomain ?? "")
     || !label.test(name ?? "") || !name.startsWith("q05-sandbox-")) {
@@ -15,7 +16,7 @@ const template = await readFile(new URL("../server/wrangler.toml", import.meta.u
 const config = template.replace('name = "q05-cloud-local"', 'name = "' + name + '"\naccount_id = "' + account + '"')
   .replace("workers_dev = false", "workers_dev = true")
   .replace('Q05_PAIRING_ENABLED = "0"', 'Q05_PAIRING_ENABLED = "1"')
-  .trimEnd() + '\nQ05_PROFILE = "https-sandbox"\nQ05_PUBLIC_ORIGIN = "' + origin + '"\n';
+  .trimEnd() + '\nQ05_PROFILE = "' + profile + '"\nQ05_PUBLIC_ORIGIN = "' + origin + '"\n';
 
 async function writeOnce(file, contents) {
   try {

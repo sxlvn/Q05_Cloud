@@ -1522,7 +1522,7 @@ input[type="date"],input[type="time"],input[type="datetime-local"],input[type="m
         <div class="metric" role="group" aria-label="Заряд батареи">
           <div class="metric__val"><span id="rangeVal">н/д</span><span class="metric__unit" id="rangeUnit">%</span></div>
         </div>
-        <img class="range__logo" src="/logo-titanium.png" width="512" height="512" alt="">
+        <img class="range__logo" src="/logo-titanium.png" width="1708" height="921" alt="">
         <div class="metric metric--right" role="group" aria-label="Запас хода">
           <div class="metric__val"><span id="kmVal">—</span><span class="metric__unit">км</span></div>
         </div>
@@ -2182,7 +2182,7 @@ function demoStoreKey(key){ return (DEMO_MODE ? "q05demo." : "q05.") + key; }
     fetch("/api/version", { cache: "no-store" })
       .then(response => response.json())
       .then(version => {
-        const remote = version && version.versionCode;
+        const remote = version && (version.pageBuild || version.versionCode);
         if(!remote) return;
         if(String(remote) !== String(PAGE_BUILD) && String(remote) !== String(cameForBuild)){
           const next = new URL(location.href);

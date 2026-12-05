@@ -14,9 +14,34 @@ html_handling = "none"
 name = "Q05"
 class_name = "Q05"
 
+[[durable_objects.bindings]]
+name = "Q05CAM"
+class_name = "Q05Cam6"
+
+[[durable_objects.bindings]]
+name = "Q05NIGHT"
+class_name = "Q05Night"
+
+[[durable_objects.bindings]]
+name = "Q05PUSH"
+class_name = "Q05Push"
+
+[[durable_objects.bindings]]
+name = "Q05CERT"
+class_name = "Q05Cert"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Q05"]
 
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Q05Cam6", "Q05Night", "Q05Push", "Q05Cert"]
+
+[triggers]
+crons = ["* * * * *"]
+
 [vars]
 Q05_PAIRING_ENABLED = "0"
+Q05_CAR_ID = "q05"
+Q05_TIMEZONE = "Asia/Irkutsk"

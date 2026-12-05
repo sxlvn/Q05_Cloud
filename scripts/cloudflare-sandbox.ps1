@@ -2,6 +2,7 @@ param(
   [Parameter(Mandatory)] [ValidatePattern('^[a-f0-9]{32}$')] [string] $AccountId,
   [Parameter(Mandatory)] [ValidatePattern('^[a-z0-9][a-z0-9-]*$')] [string] $Subdomain,
   [Parameter(Mandatory)] [ValidatePattern('^q05-sandbox-[a-z0-9-]+$')] [string] $WorkerName,
+  [ValidateSet("https-sandbox", "https-vehicle")] [string] $Profile = "https-sandbox",
   [string] $ApplyTo
 )
 $ErrorActionPreference = 'Stop'
@@ -14,7 +15,7 @@ if ($env:CLOUDFLARE_ACCOUNT_ID -and $env:CLOUDFLARE_ACCOUNT_ID -cne $AccountId) 
 $root = Split-Path $PSScriptRoot -Parent
 Push-Location $root
 try {
-    & node scripts/setup-sandbox.mjs $AccountId $Subdomain $WorkerName
+    & node scripts/setup-sandbox.mjs $AccountId $Subdomain $WorkerName $Profile
     if ($LASTEXITCODE -ne 0) { throw 'Sandbox configuration failed.' }
     $config = 'server/wrangler.sandbox.toml'
     & pnpm exec wrangler deploy --config $config --dry-run --outdir dist-sandbox

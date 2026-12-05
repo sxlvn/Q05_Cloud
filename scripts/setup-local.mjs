@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 
 const file = new URL("../server/.dev.vars", import.meta.url);
-const names = ["Q05_ADMIN_KEY", "Q05_DEVICE_TOKEN", "Q05_WEB_PASSWORD"];
+const names = ["Q05_ADMIN_KEY", "Q05_DEVICE_TOKEN", "Q05_WEB_PASSWORD", "CAMERA_DEVICE_KEY", "CAMERA_VIEWER_KEY"];
 const config = names.map(name => name + "=" + randomBytes(32).toString("hex"));
 
 try {

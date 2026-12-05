@@ -17,6 +17,12 @@ test-results/
 .local-invite.txt
 server/wrangler.sandbox.toml
 server/.env.sandbox-secrets.json
+server/wrangler.selfhosted.toml
+server/.env.selfhosted-secrets.json
 server/dist-sandbox/
+server/dist-selfhosted/
 /dist-sandbox/
-/dist-sandbox/
+/dist-selfhosted/
+
+__pycache__/
+*.pyc

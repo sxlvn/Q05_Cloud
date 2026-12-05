@@ -1,0 +1,402 @@
+﻿file,event,text,required,note
+chg_000.wav,charge:plug/end/cut,Заряд 0 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_001.wav,charge:plug/end/cut,Заряд 1 процент.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_002.wav,charge:plug/end/cut,Заряд 2 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_003.wav,charge:plug/end/cut,Заряд 3 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_004.wav,charge:plug/end/cut,Заряд 4 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_005.wav,charge:plug/end/cut,Заряд 5 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_006.wav,charge:plug/end/cut,Заряд 6 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_007.wav,charge:plug/end/cut,Заряд 7 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_008.wav,charge:plug/end/cut,Заряд 8 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_009.wav,charge:plug/end/cut,Заряд 9 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_010.wav,charge:plug/end/cut,Заряд 10 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_011.wav,charge:plug/end/cut,Заряд 11 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_012.wav,charge:plug/end/cut,Заряд 12 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_013.wav,charge:plug/end/cut,Заряд 13 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_014.wav,charge:plug/end/cut,Заряд 14 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_015.wav,charge:plug/end/cut,Заряд 15 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_016.wav,charge:plug/end/cut,Заряд 16 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_017.wav,charge:plug/end/cut,Заряд 17 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_018.wav,charge:plug/end/cut,Заряд 18 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_019.wav,charge:plug/end/cut,Заряд 19 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_020.wav,charge:plug/end/cut,Заряд 20 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_021.wav,charge:plug/end/cut,Заряд 21 процент.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_022.wav,charge:plug/end/cut,Заряд 22 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_023.wav,charge:plug/end/cut,Заряд 23 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_024.wav,charge:plug/end/cut,Заряд 24 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_025.wav,charge:plug/end/cut,Заряд 25 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_026.wav,charge:plug/end/cut,Заряд 26 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_027.wav,charge:plug/end/cut,Заряд 27 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_028.wav,charge:plug/end/cut,Заряд 28 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_029.wav,charge:plug/end/cut,Заряд 29 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_030.wav,charge:plug/end/cut,Заряд 30 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_031.wav,charge:plug/end/cut,Заряд 31 процент.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_032.wav,charge:plug/end/cut,Заряд 32 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_033.wav,charge:plug/end/cut,Заряд 33 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_034.wav,charge:plug/end/cut,Заряд 34 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_035.wav,charge:plug/end/cut,Заряд 35 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_036.wav,charge:plug/end/cut,Заряд 36 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_037.wav,charge:plug/end/cut,Заряд 37 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_038.wav,charge:plug/end/cut,Заряд 38 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_039.wav,charge:plug/end/cut,Заряд 39 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_040.wav,charge:plug/end/cut,Заряд 40 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_041.wav,charge:plug/end/cut,Заряд 41 процент.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_042.wav,charge:plug/end/cut,Заряд 42 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_043.wav,charge:plug/end/cut,Заряд 43 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_044.wav,charge:plug/end/cut,Заряд 44 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_045.wav,charge:plug/end/cut,Заряд 45 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_046.wav,charge:plug/end/cut,Заряд 46 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_047.wav,charge:plug/end/cut,Заряд 47 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_048.wav,charge:plug/end/cut,Заряд 48 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_049.wav,charge:plug/end/cut,Заряд 49 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_050.wav,charge:plug/end/cut,Заряд 50 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_051.wav,charge:plug/end/cut,Заряд 51 процент.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_052.wav,charge:plug/end/cut,Заряд 52 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_053.wav,charge:plug/end/cut,Заряд 53 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_054.wav,charge:plug/end/cut,Заряд 54 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_055.wav,charge:plug/end/cut,Заряд 55 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_056.wav,charge:plug/end/cut,Заряд 56 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_057.wav,charge:plug/end/cut,Заряд 57 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_058.wav,charge:plug/end/cut,Заряд 58 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_059.wav,charge:plug/end/cut,Заряд 59 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_060.wav,charge:plug/end/cut,Заряд 60 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_061.wav,charge:plug/end/cut,Заряд 61 процент.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_062.wav,charge:plug/end/cut,Заряд 62 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_063.wav,charge:plug/end/cut,Заряд 63 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_064.wav,charge:plug/end/cut,Заряд 64 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_065.wav,charge:plug/end/cut,Заряд 65 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_066.wav,charge:plug/end/cut,Заряд 66 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_067.wav,charge:plug/end/cut,Заряд 67 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_068.wav,charge:plug/end/cut,Заряд 68 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_069.wav,charge:plug/end/cut,Заряд 69 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_070.wav,charge:plug/end/cut,Заряд 70 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_071.wav,charge:plug/end/cut,Заряд 71 процент.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_072.wav,charge:plug/end/cut,Заряд 72 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_073.wav,charge:plug/end/cut,Заряд 73 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_074.wav,charge:plug/end/cut,Заряд 74 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_075.wav,charge:plug/end/cut,Заряд 75 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_076.wav,charge:plug/end/cut,Заряд 76 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_077.wav,charge:plug/end/cut,Заряд 77 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_078.wav,charge:plug/end/cut,Заряд 78 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_079.wav,charge:plug/end/cut,Заряд 79 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_080.wav,charge:plug/end/cut,Заряд 80 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_081.wav,charge:plug/end/cut,Заряд 81 процент.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_082.wav,charge:plug/end/cut,Заряд 82 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_083.wav,charge:plug/end/cut,Заряд 83 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_084.wav,charge:plug/end/cut,Заряд 84 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_085.wav,charge:plug/end/cut,Заряд 85 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_086.wav,charge:plug/end/cut,Заряд 86 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_087.wav,charge:plug/end/cut,Заряд 87 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_088.wav,charge:plug/end/cut,Заряд 88 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_089.wav,charge:plug/end/cut,Заряд 89 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_090.wav,charge:plug/end/cut,Заряд 90 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_091.wav,charge:plug/end/cut,Заряд 91 процент.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_092.wav,charge:plug/end/cut,Заряд 92 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_093.wav,charge:plug/end/cut,Заряд 93 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_094.wav,charge:plug/end/cut,Заряд 94 процента.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_095.wav,charge:plug/end/cut,Заряд 95 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_096.wav,charge:plug/end/cut,Заряд 96 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_097.wav,charge:plug/end/cut,Заряд 97 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_098.wav,charge:plug/end/cut,Заряд 98 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_099.wav,charge:plug/end/cut,Заряд 99 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+chg_100.wav,charge:plug/end/cut,Заряд 100 процентов.,optional,Заряд после события; отсутствие допускает TTS-фолбэк
+cut.wav,charge:cut,Зарядка остановлена.,base,Остановка без достижения лимита
+door_fl.wav,warning:door,Открыта передняя левая дверь.,warning,Только салон
+door_fr.wav,warning:door,Открыта передняя правая дверь.,warning,Только салон
+door_rl.wav,warning:door,Открыта задняя левая дверь.,warning,Только салон
+door_rr.wav,warning:door,Открыта задняя правая дверь.,warning,Только салон
+end.wav,charge:end,Зарядка завершена.,base,Завершение зарядки
+left_001.wav,charge:start,До окончания 1 минута.,optional,Осталось меньше часа
+left_002.wav,charge:start,До окончания 2 минуты.,optional,Осталось меньше часа
+left_003.wav,charge:start,До окончания 3 минуты.,optional,Осталось меньше часа
+left_004.wav,charge:start,До окончания 4 минуты.,optional,Осталось меньше часа
+left_005.wav,charge:start,До окончания 5 минут.,optional,Осталось меньше часа
+left_006.wav,charge:start,До окончания 6 минут.,optional,Осталось меньше часа
+left_007.wav,charge:start,До окончания 7 минут.,optional,Осталось меньше часа
+left_008.wav,charge:start,До окончания 8 минут.,optional,Осталось меньше часа
+left_009.wav,charge:start,До окончания 9 минут.,optional,Осталось меньше часа
+left_010.wav,charge:start,До окончания 10 минут.,optional,Осталось меньше часа
+left_011.wav,charge:start,До окончания 11 минут.,optional,Осталось меньше часа
+left_012.wav,charge:start,До окончания 12 минут.,optional,Осталось меньше часа
+left_013.wav,charge:start,До окончания 13 минут.,optional,Осталось меньше часа
+left_014.wav,charge:start,До окончания 14 минут.,optional,Осталось меньше часа
+left_015.wav,charge:start,До окончания 15 минут.,optional,Осталось меньше часа
+left_016.wav,charge:start,До окончания 16 минут.,optional,Осталось меньше часа
+left_017.wav,charge:start,До окончания 17 минут.,optional,Осталось меньше часа
+left_018.wav,charge:start,До окончания 18 минут.,optional,Осталось меньше часа
+left_019.wav,charge:start,До окончания 19 минут.,optional,Осталось меньше часа
+left_020.wav,charge:start,До окончания 20 минут.,optional,Осталось меньше часа
+left_021.wav,charge:start,До окончания 21 минута.,optional,Осталось меньше часа
+left_022.wav,charge:start,До окончания 22 минуты.,optional,Осталось меньше часа
+left_023.wav,charge:start,До окончания 23 минуты.,optional,Осталось меньше часа
+left_024.wav,charge:start,До окончания 24 минуты.,optional,Осталось меньше часа
+left_025.wav,charge:start,До окончания 25 минут.,optional,Осталось меньше часа
+left_026.wav,charge:start,До окончания 26 минут.,optional,Осталось меньше часа
+left_027.wav,charge:start,До окончания 27 минут.,optional,Осталось меньше часа
+left_028.wav,charge:start,До окончания 28 минут.,optional,Осталось меньше часа
+left_029.wav,charge:start,До окончания 29 минут.,optional,Осталось меньше часа
+left_030.wav,charge:start,До окончания 30 минут.,optional,Осталось меньше часа
+left_031.wav,charge:start,До окончания 31 минута.,optional,Осталось меньше часа
+left_032.wav,charge:start,До окончания 32 минуты.,optional,Осталось меньше часа
+left_033.wav,charge:start,До окончания 33 минуты.,optional,Осталось меньше часа
+left_034.wav,charge:start,До окончания 34 минуты.,optional,Осталось меньше часа
+left_035.wav,charge:start,До окончания 35 минут.,optional,Осталось меньше часа
+left_036.wav,charge:start,До окончания 36 минут.,optional,Осталось меньше часа
+left_037.wav,charge:start,До окончания 37 минут.,optional,Осталось меньше часа
+left_038.wav,charge:start,До окончания 38 минут.,optional,Осталось меньше часа
+left_039.wav,charge:start,До окончания 39 минут.,optional,Осталось меньше часа
+left_040.wav,charge:start,До окончания 40 минут.,optional,Осталось меньше часа
+left_041.wav,charge:start,До окончания 41 минута.,optional,Осталось меньше часа
+left_042.wav,charge:start,До окончания 42 минуты.,optional,Осталось меньше часа
+left_043.wav,charge:start,До окончания 43 минуты.,optional,Осталось меньше часа
+left_044.wav,charge:start,До окончания 44 минуты.,optional,Осталось меньше часа
+left_045.wav,charge:start,До окончания 45 минут.,optional,Осталось меньше часа
+left_046.wav,charge:start,До окончания 46 минут.,optional,Осталось меньше часа
+left_047.wav,charge:start,До окончания 47 минут.,optional,Осталось меньше часа
+left_048.wav,charge:start,До окончания 48 минут.,optional,Осталось меньше часа
+left_049.wav,charge:start,До окончания 49 минут.,optional,Осталось меньше часа
+left_050.wav,charge:start,До окончания 50 минут.,optional,Осталось меньше часа
+left_051.wav,charge:start,До окончания 51 минута.,optional,Осталось меньше часа
+left_052.wav,charge:start,До окончания 52 минуты.,optional,Осталось меньше часа
+left_053.wav,charge:start,До окончания 53 минуты.,optional,Осталось меньше часа
+left_054.wav,charge:start,До окончания 54 минуты.,optional,Осталось меньше часа
+left_055.wav,charge:start,До окончания 55 минут.,optional,Осталось меньше часа
+left_056.wav,charge:start,До окончания 56 минут.,optional,Осталось меньше часа
+left_057.wav,charge:start,До окончания 57 минут.,optional,Осталось меньше часа
+left_058.wav,charge:start,До окончания 58 минут.,optional,Осталось меньше часа
+left_059.wav,charge:start,До окончания 59 минут.,optional,Осталось меньше часа
+left_h1.wav,charge:start,До окончания 1 час.,optional,Осталось целое число часов
+left_h10.wav,charge:start,До окончания 10 часов.,optional,Осталось целое число часов
+left_h11.wav,charge:start,До окончания 11 часов.,optional,Осталось целое число часов
+left_h12.wav,charge:start,До окончания 12 часов.,optional,Осталось целое число часов
+left_h13.wav,charge:start,До окончания 13 часов.,optional,Осталось целое число часов
+left_h14.wav,charge:start,До окончания 14 часов.,optional,Осталось целое число часов
+left_h15.wav,charge:start,До окончания 15 часов.,optional,Осталось целое число часов
+left_h2.wav,charge:start,До окончания 2 часа.,optional,Осталось целое число часов
+left_h3.wav,charge:start,До окончания 3 часа.,optional,Осталось целое число часов
+left_h4.wav,charge:start,До окончания 4 часа.,optional,Осталось целое число часов
+left_h5.wav,charge:start,До окончания 5 часов.,optional,Осталось целое число часов
+left_h6.wav,charge:start,До окончания 6 часов.,optional,Осталось целое число часов
+left_h7.wav,charge:start,До окончания 7 часов.,optional,Осталось целое число часов
+left_h8.wav,charge:start,До окончания 8 часов.,optional,Осталось целое число часов
+left_h9.wav,charge:start,До окончания 9 часов.,optional,Осталось целое число часов
+left_more.wav,charge:start,До окончания больше пяти часов.,fallback,"Запасная фраза, если точного набора left_h нет"
+lim_050.wav,charge:start,Лимит 50 процентов.,optional,Лимит заряда 50–100%
+lim_051.wav,charge:start,Лимит 51 процент.,optional,Лимит заряда 50–100%
+lim_052.wav,charge:start,Лимит 52 процента.,optional,Лимит заряда 50–100%
+lim_053.wav,charge:start,Лимит 53 процента.,optional,Лимит заряда 50–100%
+lim_054.wav,charge:start,Лимит 54 процента.,optional,Лимит заряда 50–100%
+lim_055.wav,charge:start,Лимит 55 процентов.,optional,Лимит заряда 50–100%
+lim_056.wav,charge:start,Лимит 56 процентов.,optional,Лимит заряда 50–100%
+lim_057.wav,charge:start,Лимит 57 процентов.,optional,Лимит заряда 50–100%
+lim_058.wav,charge:start,Лимит 58 процентов.,optional,Лимит заряда 50–100%
+lim_059.wav,charge:start,Лимит 59 процентов.,optional,Лимит заряда 50–100%
+lim_060.wav,charge:start,Лимит 60 процентов.,optional,Лимит заряда 50–100%
+lim_061.wav,charge:start,Лимит 61 процент.,optional,Лимит заряда 50–100%
+lim_062.wav,charge:start,Лимит 62 процента.,optional,Лимит заряда 50–100%
+lim_063.wav,charge:start,Лимит 63 процента.,optional,Лимит заряда 50–100%
+lim_064.wav,charge:start,Лимит 64 процента.,optional,Лимит заряда 50–100%
+lim_065.wav,charge:start,Лимит 65 процентов.,optional,Лимит заряда 50–100%
+lim_066.wav,charge:start,Лимит 66 процентов.,optional,Лимит заряда 50–100%
+lim_067.wav,charge:start,Лимит 67 процентов.,optional,Лимит заряда 50–100%
+lim_068.wav,charge:start,Лимит 68 процентов.,optional,Лимит заряда 50–100%
+lim_069.wav,charge:start,Лимит 69 процентов.,optional,Лимит заряда 50–100%
+lim_070.wav,charge:start,Лимит 70 процентов.,optional,Лимит заряда 50–100%
+lim_071.wav,charge:start,Лимит 71 процент.,optional,Лимит заряда 50–100%
+lim_072.wav,charge:start,Лимит 72 процента.,optional,Лимит заряда 50–100%
+lim_073.wav,charge:start,Лимит 73 процента.,optional,Лимит заряда 50–100%
+lim_074.wav,charge:start,Лимит 74 процента.,optional,Лимит заряда 50–100%
+lim_075.wav,charge:start,Лимит 75 процентов.,optional,Лимит заряда 50–100%
+lim_076.wav,charge:start,Лимит 76 процентов.,optional,Лимит заряда 50–100%
+lim_077.wav,charge:start,Лимит 77 процентов.,optional,Лимит заряда 50–100%
+lim_078.wav,charge:start,Лимит 78 процентов.,optional,Лимит заряда 50–100%
+lim_079.wav,charge:start,Лимит 79 процентов.,optional,Лимит заряда 50–100%
+lim_080.wav,charge:start,Лимит 80 процентов.,optional,Лимит заряда 50–100%
+lim_081.wav,charge:start,Лимит 81 процент.,optional,Лимит заряда 50–100%
+lim_082.wav,charge:start,Лимит 82 процента.,optional,Лимит заряда 50–100%
+lim_083.wav,charge:start,Лимит 83 процента.,optional,Лимит заряда 50–100%
+lim_084.wav,charge:start,Лимит 84 процента.,optional,Лимит заряда 50–100%
+lim_085.wav,charge:start,Лимит 85 процентов.,optional,Лимит заряда 50–100%
+lim_086.wav,charge:start,Лимит 86 процентов.,optional,Лимит заряда 50–100%
+lim_087.wav,charge:start,Лимит 87 процентов.,optional,Лимит заряда 50–100%
+lim_088.wav,charge:start,Лимит 88 процентов.,optional,Лимит заряда 50–100%
+lim_089.wav,charge:start,Лимит 89 процентов.,optional,Лимит заряда 50–100%
+lim_090.wav,charge:start,Лимит 90 процентов.,optional,Лимит заряда 50–100%
+lim_091.wav,charge:start,Лимит 91 процент.,optional,Лимит заряда 50–100%
+lim_092.wav,charge:start,Лимит 92 процента.,optional,Лимит заряда 50–100%
+lim_093.wav,charge:start,Лимит 93 процента.,optional,Лимит заряда 50–100%
+lim_094.wav,charge:start,Лимит 94 процента.,optional,Лимит заряда 50–100%
+lim_095.wav,charge:start,Лимит 95 процентов.,optional,Лимит заряда 50–100%
+lim_096.wav,charge:start,Лимит 96 процентов.,optional,Лимит заряда 50–100%
+lim_097.wav,charge:start,Лимит 97 процентов.,optional,Лимит заряда 50–100%
+lim_098.wav,charge:start,Лимит 98 процентов.,optional,Лимит заряда 50–100%
+lim_099.wav,charge:start,Лимит 99 процентов.,optional,Лимит заряда 50–100%
+lim_100.wav,charge:start,Лимит 100 процентов.,optional,Лимит заряда 50–100%
+num_000.wav,reserved,0,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_001.wav,reserved,1,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_002.wav,reserved,2,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_003.wav,reserved,3,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_004.wav,reserved,4,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_005.wav,reserved,5,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_006.wav,reserved,6,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_007.wav,reserved,7,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_008.wav,reserved,8,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_009.wav,reserved,9,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_010.wav,reserved,10,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_011.wav,reserved,11,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_012.wav,reserved,12,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_013.wav,reserved,13,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_014.wav,reserved,14,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_015.wav,reserved,15,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_016.wav,reserved,16,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_017.wav,reserved,17,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_018.wav,reserved,18,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_019.wav,reserved,19,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_020.wav,reserved,20,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_021.wav,reserved,21,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_022.wav,reserved,22,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_023.wav,reserved,23,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_024.wav,reserved,24,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_025.wav,reserved,25,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_026.wav,reserved,26,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_027.wav,reserved,27,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_028.wav,reserved,28,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_029.wav,reserved,29,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_030.wav,reserved,30,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_031.wav,reserved,31,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_032.wav,reserved,32,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_033.wav,reserved,33,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_034.wav,reserved,34,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_035.wav,reserved,35,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_036.wav,reserved,36,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_037.wav,reserved,37,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_038.wav,reserved,38,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_039.wav,reserved,39,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_040.wav,reserved,40,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_041.wav,reserved,41,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_042.wav,reserved,42,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_043.wav,reserved,43,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_044.wav,reserved,44,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_045.wav,reserved,45,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_046.wav,reserved,46,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_047.wav,reserved,47,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_048.wav,reserved,48,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_049.wav,reserved,49,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_050.wav,reserved,50,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_051.wav,reserved,51,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_052.wav,reserved,52,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_053.wav,reserved,53,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_054.wav,reserved,54,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_055.wav,reserved,55,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_056.wav,reserved,56,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_057.wav,reserved,57,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_058.wav,reserved,58,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_059.wav,reserved,59,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_060.wav,reserved,60,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_061.wav,reserved,61,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_062.wav,reserved,62,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_063.wav,reserved,63,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_064.wav,reserved,64,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_065.wav,reserved,65,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_066.wav,reserved,66,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_067.wav,reserved,67,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_068.wav,reserved,68,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_069.wav,reserved,69,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_070.wav,reserved,70,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_071.wav,reserved,71,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_072.wav,reserved,72,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_073.wav,reserved,73,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_074.wav,reserved,74,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_075.wav,reserved,75,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_076.wav,reserved,76,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_077.wav,reserved,77,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_078.wav,reserved,78,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_079.wav,reserved,79,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_080.wav,reserved,80,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_081.wav,reserved,81,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_082.wav,reserved,82,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_083.wav,reserved,83,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_084.wav,reserved,84,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_085.wav,reserved,85,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_086.wav,reserved,86,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_087.wav,reserved,87,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_088.wav,reserved,88,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_089.wav,reserved,89,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_090.wav,reserved,90,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_091.wav,reserved,91,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_092.wav,reserved,92,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_093.wav,reserved,93,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_094.wav,reserved,94,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_095.wav,reserved,95,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_096.wav,reserved,96,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_097.wav,reserved,97,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_098.wav,reserved,98,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_099.wav,reserved,99,optional,В текущем Clips.forEvent не используется; можно не создавать
+num_100.wav,reserved,100,optional,В текущем Clips.forEvent не используется; можно не создавать
+plug.wav,charge:plug,Пистолет подключён.,base,Начало фразы о подключении пистолета
+rest_001.wav,charge:start,1 минута.,optional,Минуты после часов
+rest_002.wav,charge:start,2 минуты.,optional,Минуты после часов
+rest_003.wav,charge:start,3 минуты.,optional,Минуты после часов
+rest_004.wav,charge:start,4 минуты.,optional,Минуты после часов
+rest_005.wav,charge:start,5 минут.,optional,Минуты после часов
+rest_006.wav,charge:start,6 минут.,optional,Минуты после часов
+rest_007.wav,charge:start,7 минут.,optional,Минуты после часов
+rest_008.wav,charge:start,8 минут.,optional,Минуты после часов
+rest_009.wav,charge:start,9 минут.,optional,Минуты после часов
+rest_010.wav,charge:start,10 минут.,optional,Минуты после часов
+rest_011.wav,charge:start,11 минут.,optional,Минуты после часов
+rest_012.wav,charge:start,12 минут.,optional,Минуты после часов
+rest_013.wav,charge:start,13 минут.,optional,Минуты после часов
+rest_014.wav,charge:start,14 минут.,optional,Минуты после часов
+rest_015.wav,charge:start,15 минут.,optional,Минуты после часов
+rest_016.wav,charge:start,16 минут.,optional,Минуты после часов
+rest_017.wav,charge:start,17 минут.,optional,Минуты после часов
+rest_018.wav,charge:start,18 минут.,optional,Минуты после часов
+rest_019.wav,charge:start,19 минут.,optional,Минуты после часов
+rest_020.wav,charge:start,20 минут.,optional,Минуты после часов
+rest_021.wav,charge:start,21 минута.,optional,Минуты после часов
+rest_022.wav,charge:start,22 минуты.,optional,Минуты после часов
+rest_023.wav,charge:start,23 минуты.,optional,Минуты после часов
+rest_024.wav,charge:start,24 минуты.,optional,Минуты после часов
+rest_025.wav,charge:start,25 минут.,optional,Минуты после часов
+rest_026.wav,charge:start,26 минут.,optional,Минуты после часов
+rest_027.wav,charge:start,27 минут.,optional,Минуты после часов
+rest_028.wav,charge:start,28 минут.,optional,Минуты после часов
+rest_029.wav,charge:start,29 минут.,optional,Минуты после часов
+rest_030.wav,charge:start,30 минут.,optional,Минуты после часов
+rest_031.wav,charge:start,31 минута.,optional,Минуты после часов
+rest_032.wav,charge:start,32 минуты.,optional,Минуты после часов
+rest_033.wav,charge:start,33 минуты.,optional,Минуты после часов
+rest_034.wav,charge:start,34 минуты.,optional,Минуты после часов
+rest_035.wav,charge:start,35 минут.,optional,Минуты после часов
+rest_036.wav,charge:start,36 минут.,optional,Минуты после часов
+rest_037.wav,charge:start,37 минут.,optional,Минуты после часов
+rest_038.wav,charge:start,38 минут.,optional,Минуты после часов
+rest_039.wav,charge:start,39 минут.,optional,Минуты после часов
+rest_040.wav,charge:start,40 минут.,optional,Минуты после часов
+rest_041.wav,charge:start,41 минута.,optional,Минуты после часов
+rest_042.wav,charge:start,42 минуты.,optional,Минуты после часов
+rest_043.wav,charge:start,43 минуты.,optional,Минуты после часов
+rest_044.wav,charge:start,44 минуты.,optional,Минуты после часов
+rest_045.wav,charge:start,45 минут.,optional,Минуты после часов
+rest_046.wav,charge:start,46 минут.,optional,Минуты после часов
+rest_047.wav,charge:start,47 минут.,optional,Минуты после часов
+rest_048.wav,charge:start,48 минут.,optional,Минуты после часов
+rest_049.wav,charge:start,49 минут.,optional,Минуты после часов
+rest_050.wav,charge:start,50 минут.,optional,Минуты после часов
+rest_051.wav,charge:start,51 минута.,optional,Минуты после часов
+rest_052.wav,charge:start,52 минуты.,optional,Минуты после часов
+rest_053.wav,charge:start,53 минуты.,optional,Минуты после часов
+rest_054.wav,charge:start,54 минуты.,optional,Минуты после часов
+rest_055.wav,charge:start,55 минут.,optional,Минуты после часов
+rest_056.wav,charge:start,56 минут.,optional,Минуты после часов
+rest_057.wav,charge:start,57 минут.,optional,Минуты после часов
+rest_058.wav,charge:start,58 минут.,optional,Минуты после часов
+rest_059.wav,charge:start,59 минут.,optional,Минуты после часов
+start.wav,charge:start,Зарядка началась.,base,Начало фразы о старте зарядки
+test.wav,test,Проверка озвучки.,optional,Кнопка проверки звука
+tire_fl.wav,warning:tire,Низкое давление: переднее левое колесо.,warning,Только салон
+tire_fr.wav,warning:tire,Низкое давление: переднее правое колесо.,warning,Только салон
+tire_rl.wav,warning:tire,Низкое давление: заднее левое колесо.,warning,Только салон
+tire_rr.wav,warning:tire,Низкое давление: заднее правое колесо.,warning,Только салон
+trunk.wav,warning:trunk,Багажник открыт.,warning,Только салон

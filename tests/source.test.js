@@ -15,14 +15,21 @@ test("манифесты и скрипты страниц", async () => {
   new Script(await readFile(new URL("sw.js", web), "utf8"));
 });
 
-test("Worker отклоняет нелокальный браузер и закрытые маршруты", async () => {
+test("Worker отклоняет неразрешённое окружение и закрывает приватные маршруты", async () => {
   const remote = await worker.fetch(new Request("https://example.test/demo"), {});
   assert.equal(remote.status, 403);
+  // Без сессии и ключей действующий профиль отвечает 401, а не 404: маршрут
+  // существует, но требует роли. Так же ведёт себя опубликованный Q05 Cloud.
   for (const path of ["/api/command", "/api/poll", "/api/camera/access", "/api/push/subscribe",
-    "/api/wake/ws", "/warmcfg.apk", "/internal/pair/session", "/status.html"]) {
+    "/api/wake/ws", "/warmcfg.apk", "/status.html", "/api/health/history"]) {
     const response = await worker.fetch(new Request("http://localhost" + path), {});
-    assert.equal(response.status, 404);
+    assert.equal(response.status, 401, path);
   }
-  const command = await worker.fetch(new Request("http://localhost/api/command", {method:"POST"}), {});
-  assert.equal(command.status, 404);
+  const adminEnv = { Q05_ADMIN_KEY: "a".repeat(64) };
+  const admin = { Authorization: "Bearer " + "a".repeat(64) };
+  // Служебные пути закрыты для любого внешнего запроса без сессии.
+  for (const path of ["/internal/pair/session", "/cron"]) {
+    const response = await worker.fetch(new Request("http://localhost" + path, { headers: admin }), adminEnv);
+    assert.equal(response.status, 401, path);
+  }
 });

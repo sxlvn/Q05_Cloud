@@ -1,0 +1,12 @@
+# Q05 Cloud: настройка головного устройства
+# Скопируйте в /data/local/tmp/remote-conf и заполните своими значениями.
+
+# Адрес собственного Worker (обязательно https)
+cloud=https://<ваш-worker>.workers.dev
+
+# Токен устройства из server/.env.selfhosted-secrets.json (Q05_DEVICE_TOKEN)
+cloudtoken=<Q05_DEVICE_TOKEN>
+
+# Озвучка: android — только Android TTS и локальные звуки (по умолчанию)
+# online — внешний синтез только по явному согласию владельца
+tts=android

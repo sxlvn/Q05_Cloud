@@ -9,6 +9,8 @@ const config = await readFile(new URL("../server/wrangler.sandbox.toml", import.
 const hostname = /^Q05_PUBLIC_ORIGIN = "(https:\/\/q05-sandbox-[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev)"$/m.exec(config);
 if (!hostname) throw new Error("Конфигурация отдельного HTTPS-стенда не найдена");
 const origin = hostname[1];
+const profile = /^Q05_PROFILE = "(https-sandbox|https-vehicle)"$/m.exec(config)?.[1];
+if (!profile) throw new Error("Неизвестный профиль стенда");
 const request = (path, init) => fetch(origin + path, { redirect: "error", signal: AbortSignal.timeout(15000), ...init });
 
 if (action === "check") {
@@ -25,7 +27,7 @@ if (action === "check") {
     ? { "X-Token": keys.Q05_DEVICE_TOKEN, "Content-Type": "application/json" }
     : { Authorization: "Bearer " + keys.Q05_ADMIN_KEY };
   const response = await request(route, {
-    method: "POST", headers, body: action === "report" ? JSON.stringify(sample) : undefined,
+    method: "POST", headers, body: action === "report" ? JSON.stringify(profile === "https-vehicle" ? { ...sample, appBuild: 438 } : sample) : undefined,
   });
   if (!response.ok) throw new Error("Worker отклонил запрос (" + response.status + ")");
   if (action === "invite") {

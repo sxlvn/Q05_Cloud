@@ -3,4 +3,9 @@
 Q05_ADMIN_KEY=
 Q05_DEVICE_TOKEN=
 Q05_WEB_PASSWORD=
+CAMERA_DEVICE_KEY=
+CAMERA_VIEWER_KEY=
 Q05_PAIRING_ENABLED=1
+# Необязательно: собственные ключи Web Push в формате .env не задаются.
+# Для локальной проверки push используйте профиль selfhosted и secrets JSON.
+# Необязательно: Q05_OTA_VERSION_CODE и Q05_OTA_VERSION_NAME.
