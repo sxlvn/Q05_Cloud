@@ -1,0 +1,2 @@
+# Offline release key; private part is not in the repository.
+beta-2026-1=MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy8qEG4X9Xv29E1ItdDb3N82zlgq1JZgire+KCUN1SbLku8H4oe5lZtNe5IRFOwLcpau1aCAR70sb9KFtwo3Pgw==

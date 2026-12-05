@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="ru.q05cloud.app"
+    android:versionCode="317"
+    android:versionName="5.67.2"
+   >
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.DEVICE_POWER" />
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <application
+        android:label="Q05 Cloud"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+       
+        android:directBootAware="true"
+       >
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="Q05 Cloud" />
+
+        <activity
+            android:name=".HmiV4Activity"
+            android:exported="true"
+            android:label="Q05 Cloud">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".BookService"
+            android:exported="false" />
+
+        <service
+            android:name=".VoiceService"
+            android:exported="false" />
+
+        <service
+            android:name=".RemoteService"
+            android:exported="false" />
+
+                <receiver
+            android:name=".ShutdownReceiver"
+            android:exported="true"
+            android:directBootAware="true"
+       >
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_SHUTDOWN_HU" />
+                <action android:name="com.mediatek.intent.action.ACTION_SHUTDOWN_HU" />
+                <action android:name="android.intent.action.ACTION_SHUTDOWN" />
+                <action android:name="android.intent.action.ACTION_REQUEST_SHUTDOWN" />
+            </intent-filter>
+        </receiver>        <receiver
+            android:name=".CmdReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="ru.q05cloud.app.CMD" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".SeatOffReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".WakeReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".PulseReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".WatchReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".BookReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
