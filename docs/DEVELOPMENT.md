@@ -14,12 +14,12 @@
 ├─ scripts/                      setup, selfhosted-client, check-local, audit, smoke
 ├─ tests/                        node:test: роли, команды, OTA, камеры, push, лимиты
 ├─ assets/screenshots/           логотип, мобильные и десктопные снимки
-├─ android/                     исследовательский снимок Android без Body/BodyExact
+├─ android/                     исследовательский снимок Android
 ├─ docs/                         установка, эксплуатация, функции, GitHub-деплой
 └─ templates/                    шаблон remote-conf для ГУ
 ```
 
-Android-исходники опубликованы в android/ как неполный исследовательский снимок: Body и BodyExact исключены, сборка готового APK не поддерживается.
+Android-исходники опубликованы в android/ как исследовательский снимок; сборка готового APK не подтверждена.
 
 ## Worker и PWA
 
@@ -77,7 +77,7 @@ node scripts/selfhosted-client.mjs check
 
 ## Android
 
-Android-исходники опубликованы в ../android/ как исследовательский снимок без Body/BodyExact. Готового APK нет, сборка не поддерживается. Ограничения — [ANDROID.md](ANDROID.md) и [android/README.md](../android/README.md).
+Android-исходники опубликованы в ../android/ как исследовательский снимок. Готового APK нет, сборка и установка не подтверждены. Ограничения — [ANDROID.md](ANDROID.md) и [android/README.md](../android/README.md).
 
 ## Конфигурация ГУ
 
