@@ -74,21 +74,9 @@ node scripts/selfhosted-client.mjs check
 
 `setup-selfhosted.mjs` создаёт конфигурацию и секреты; `--dry-run` проверяет сборку. Не коммитьте `wrangler.selfhosted.toml` и `.env.selfhosted-secrets.json`.
 
-## Android (локальный комплект)
+## Android
 
-Полная сборка не входит в этот репозиторий. Для авторизованной локальной копии:
-
-- JDK 17, Android build-tools 34, `android.jar` 33
-- `build.ps1` с параметрами `-JavaHome`, `-BuildTools`, `-AndroidJar`, `-Keystore`, `-Alias`, `-VersionCode`, `-VersionName`
-- отдельный постоянный ключ подписи; production-ключ не распространяется
-
-```powershell
-$env:Q05_KEY_PASSWORD = '<пароль>'
-./build.ps1 -JavaHome '<jdk>' -BuildTools '<bt>' -AndroidJar '<android.jar>' `
-  -Keystore '<release.p12>' -Alias q05-release -VersionCode 428 -VersionName '0.1.0-beta'
-```
-
-Правила изменения автомобильного слоя: не менять ID, тайминги и последовательности без проверки на стенде; OTA — с SHA-256 и проверкой сертификата; package name и архитектура не меняются.
+Android-исходники и APK в публичный репозиторий не входят. Причины и ограничения — [ANDROID.md](ANDROID.md). Не публикуйте локальные сборки и не используйте этот репозиторий как источник APK.
 
 ## Конфигурация ГУ
 

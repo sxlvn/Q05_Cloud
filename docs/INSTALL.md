@@ -114,7 +114,7 @@ tts=android
 - Код Worker: обновите репозиторий, выполните `pnpm install --frozen-lockfile`, затем `pnpm exec wrangler deploy --config server/wrangler.selfhosted.toml`.
 - Секреты сохраняются в Cloudflare; не удаляйте Worker.
 - Перед обновлением сохраните состояние: `node scripts/selfhosted-client.mjs status`, `/api/health/history`, `/api/night`.
-- Android-обновления — только тем же ключом подписи; OTA требует SHA-256.
+- Android-сборки вне этого репозитория: обновления только тем же ключом подписи; серверная OTA не является публичной поставкой APK.
 
 ## 10. Типовые проблемы
 
