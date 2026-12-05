@@ -77,3 +77,23 @@
 | Журнал событий | [PNG](../assets/screenshots/mobile/25-event-log.png) | [PNG](../assets/screenshots/desktop/25-event-log.png) |
 | Настройки уведомлений | [PNG](../assets/screenshots/mobile/26-notifications.png) | [PNG](../assets/screenshots/desktop/26-notifications.png) |
 | Данные приложения | [PNG](../assets/screenshots/mobile/27-app-data.png) | [PNG](../assets/screenshots/desktop/27-app-data.png) |
+
+## Снимки с ГУ
+
+Снимки действующего приложения Q05 Cloud 427 на Changan Qiyuan Q05, PNG 1920 × 1080.
+
+![Главный экран Q05 Cloud на головном устройстве](../assets/screenshots/head-unit/01-home.png)
+
+![Подогрев АКБ на головном устройстве](../assets/screenshots/head-unit/02-battery-preheat.png)
+
+![Настройки режима движения на головном устройстве](../assets/screenshots/head-unit/03-drive-mode.png)
+
+![Автозапуск сидений на головном устройстве](../assets/screenshots/head-unit/04-seats.png)
+
+![Озвучка событий на головном устройстве](../assets/screenshots/head-unit/05-voice.png)
+
+![Режим фар при запуске на головном устройстве](../assets/screenshots/head-unit/06-lights.png)
+
+![Раздел «Прочее» на головном устройстве](../assets/screenshots/head-unit/07-other.png)
+
+![Журнал событий на головном устройстве](../assets/screenshots/head-unit/08-event-log.png)
