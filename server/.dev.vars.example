@@ -1,0 +1,6 @@
+# Для локального запуска используйте node scripts/setup-local.mjs.
+# Имена локальных параметров. Значения создаются отдельно для каждой копии.
+Q05_ADMIN_KEY=
+Q05_DEVICE_TOKEN=
+Q05_WEB_PASSWORD=
+Q05_PAIRING_ENABLED=1

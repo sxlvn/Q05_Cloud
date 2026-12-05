@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141a">
+  <title>Q05 Cloud · Телеметрия</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <style>
+    body { font: 1rem system-ui; background: #10141a; color: #eef4fa; margin: 0 }
+    main { max-width: 42rem; margin: 3rem auto; padding: 1.25rem }
+    dl { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; background: #1b2531; padding: 1.25rem; border-radius: .75rem }
+    dd { margin: 0; font-variant-numeric: tabular-nums }
+    a { color: #9bddff }
+    nav { display: flex; gap: 1rem; flex-wrap: wrap }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Телеметрия Q05 Cloud</h1>
+    <p id="message" role="status">Ожидание данных</p>
+    <dl>
+      <dt>Заряд</dt><dd id="soc">—</dd>
+      <dt>Запас хода</dt><dd id="range">—</dd>
+      <dt>Температура в салоне</dt><dd id="cabin">—</dd>
+      <dt>Время отчёта</dt><dd id="updated">—</dd>
+    </dl>
+    <nav><a href="/demo">Демо интерфейса</a><a href="/install">О стенде</a></nav>
+  </main>
+  <script>
+    const message = document.getElementById("message");
+    const fields = { soc: "%", range: " км", cabin: " °C" };
+    async function refresh() {
+      try {
+        const response = await fetch("/api/state", { cache: "no-store" });
+        if (response.status === 401) {
+          location.replace("/login");
+          return;
+        }
+        if (!response.ok) throw new Error();
+        const { state } = await response.json();
+        for (const [field, unit] of Object.entries(fields)) {
+          document.getElementById(field).textContent = Number.isFinite(state?.[field]) ? state[field] + unit : "—";
+        }
+        const at = Number.isFinite(state?.at) ? new Date(state.at * 1000) : null;
+        document.getElementById("updated").textContent = at ? at.toLocaleString("ru") : "—";
+        message.textContent = !at ? "Отчётов пока нет" :
+          Date.now() - at.getTime() > 90000 ? "Последний отчёт старше 90 секунд" : "Получен отчёт имитатора";
+      } catch {
+        message.textContent = "Связь с Worker потеряна. На экране остаётся последний отчёт.";
+      } finally {
+        setTimeout(refresh, 5000);
+      }
+    }
+    refresh();
+  </script>
+</body>
+</html>

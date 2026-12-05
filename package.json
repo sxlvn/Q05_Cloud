@@ -1,0 +1,14 @@
+{
+  "name": "q05-cloud",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "dev": "wrangler dev --config server/wrangler.toml --local --ip 127.0.0.1",
+    "build": "wrangler deploy --config server/wrangler.toml --dry-run --outdir dist"
+  },
+  "devDependencies": {
+    "wrangler": "4.170.0"
+  }
+}

@@ -1,0 +1,22 @@
+name = "q05-cloud-local"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false
+
+[assets]
+directory = "./web"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "none"
+
+[[durable_objects.bindings]]
+name = "Q05"
+class_name = "Q05"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Q05"]
+
+[vars]
+Q05_PAIRING_ENABLED = "0"
