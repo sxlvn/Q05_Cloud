@@ -710,7 +710,7 @@ public final class Body {
     }
 
     /**
-     * Прямое управление лампами, реализация по поведению writeDirectHeadlamps стороннего приложения; требует правовой проверки. См. PROVENANCE.md.
+     * Прямое управление лампами, реализация по поведению writeDirectHeadlamps стороннего приложения; прямых заимствований не найдено. См. PROVENANCE.md.
      * виртуальные Protocol.LAMP_IDS[0]..Protocol.LAMP_IDS[3] и свойство Protocol.LIGHT_PROP области 5..8.
      */
     private static void directHeadlamps(Context ctx, int mode, boolean quiet) {

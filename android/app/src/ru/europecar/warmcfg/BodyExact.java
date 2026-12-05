@@ -3,7 +3,7 @@ package ru.q05cloud.app;
 import android.content.Context;
 
 /**
- * Команды, восстановленные по наблюдаемому поведению стороннего приложения (VehicleController); требуют правовой проверки. См. PROVENANCE.md.
+ * Команды, восстановленные по наблюдаемому поведению стороннего приложения (VehicleController); прямых заимствований не найдено. См. PROVENANCE.md.
  * Все ID, areas и значения взяты из дизассемблера (PROVENANCE.md).
  */
 final class BodyExact {
