@@ -359,7 +359,8 @@ export class CameraRelay {
       if (!VIEWS.has(view)) return reply({ error: "invalid_view" }, 400);
       const previous = await this.leaseActive();
       const transport = url.searchParams.get("transport") === "stream" ? "stream" : "snapshot";
-      const lease = { view, transport, until: Date.now() + LEASE_MS };
+      const quality = Math.max(0, Math.min(2, Number(url.searchParams.get("quality") ?? 1)));
+      const lease = { view, transport, quality, until: Date.now() + LEASE_MS };
       await this.storage.put(KEY_LEASE, lease);
       if (previous?.view !== view || previous?.transport !== transport) this.streamFrame = null;
       if (!previous || previous.transport !== transport) {
@@ -380,7 +381,7 @@ export class CameraRelay {
     if (method === "GET" && url.pathname === "/api/camera/device/stream") {
       const lease = await this.storage.get(KEY_LEASE);
       if (!lease || lease.until <= Date.now()) return reply({ active: false });
-      return reply({ active: true, view: lease.view, transport: lease.transport || "snapshot", until: lease.until });
+      return reply({ active: true, view: lease.view, transport: lease.transport || "snapshot", quality: lease.quality == null ? 1 : lease.quality, until: lease.until });
     }
 
     if (method === "PUT" && url.pathname === "/api/camera/device/stream") {

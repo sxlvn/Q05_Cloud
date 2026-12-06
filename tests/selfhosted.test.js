@@ -206,7 +206,7 @@ test("расписание, история батареи, ночной журн
   });
   const plain = await fallback.send("/api/version", { headers: { Authorization: "Bearer " + fallback.env.Q05_ADMIN_KEY } });
   assert.deepEqual(await plain.json(), {
-    versionCode: 312, versionName: "5.66", pageBuild: 314, timezone: "Asia/Irkutsk", apkSha256: null,
+    versionCode: 314, versionName: "5.66", pageBuild: 314, timezone: "Asia/Irkutsk", apkSha256: null,
   });
   // Отчёт устройства по-прежнему не может выдать команду.
   assert.equal((await send("/api/status", { method: "POST", headers: device, body: "{}" })).status, 200);

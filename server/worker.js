@@ -20,7 +20,7 @@ let lastPushProbe = null;
  */
 
 const TOKEN = "q05demo";
-const VERSION_CODE = 312;
+const VERSION_CODE = 314;
 const MANUAL_COMMAND_TTL = 1800;
 // Пределы защищают Durable Object от переполнения очередью и расписанием
 // при ошибке клиента или украденной сессии. Значения выше любых штатных сценариев.
@@ -233,7 +233,7 @@ function tooLarge(request, limit) {
 function isUserCommand(cmd) {
   if (/^pulse_preheat (?:start|stop)$/.test(cmd)) return true;
   if (cmd === "status") return true;
-  if (/^(?:lightmode (?:off|position|auto)|lightsalloff|lights_flash|lights_honk|hazard_flash|horn|horn_beep|find_flash_horn|health|battery_health|trips|trip_energy|gps|battery_preheat(?: (?:on|off) (?:[01]?[0-9]|2[0-3]):[0-5][0-9]|init|state)?|battery_preheat_schedule(?: (?:[01]?[0-9]|2[0-3]):[0-5][0-9])?|dome (?:on|off)|mirror (?:fold|unfold)|seatctl (?:driver|passenger) (?:heat|vent) [0-3])$/.test(cmd)) return true;
+  if (/^(?:lightmode (?:off|position|auto)|lightsalloff|lights_flash|lights_honk|hazard_flash|horn|horn_beep|find_flash_horn|health|battery_health|trips|trip_energy|gps|battery_preheat(?: (?:on|off) (?:[01]?[0-9]|2[0-3]):[0-5][0-9]|init|state)?|battery_preheat_schedule(?: (?:[01]?[0-9]|2[0-3]):[0-5][0-9])?|dome (?:on|off)|mirror (?:fold|unfold)|seatctl (?:driver|passenger) (?:heat|vent) [0-3]|support12v(?: on (?:[5-9]|[12][0-9]|30)| off| state)?)$/.test(cmd)) return true;
   if (cmd.startsWith("setting pref.")) {
     if (/^setting pref\.(?:(?:autobook|adb-auto|guard|avas-auto|voice-events|voice-charge-(?:plug|start|end|cut)) [01]|voice-out (?:cabin|outside)|voice-vol-(?:cabin|out) (?:[5-9]|[1-9][0-9]|100))$/.test(cmd)) return true;
     return /^setting pref\.(?:(?:climate-enabled|ac-allowed|drive-enabled|seat-enabled) [01]|climate-temp (?:17\.5|(?:1[89]|2[0-9]|3[0-2])\.0|32\.5)|drive-mode [12346]|seat-(?:driver|passenger)-(?:(?:heat|vent) [0-3]|min (?:[0-9]|[1-5][0-9]|60)))$/.test(cmd);
@@ -314,6 +314,7 @@ function sanitizeHealthSnapshot(raw) {
     tempAvg: bhNum(raw.tempAvg),
     temps: bhArr(raw.temps),
     currentA: bhNum(raw.currentA != null ? raw.currentA : raw.packCurrent),
+    insulationMOhm: bhNum(raw.insulationMOhm),
     charging: raw.charging === true ? true : raw.charging === false ? false : null,
     frameTime: bhStr(raw.frameTime, 60),
   };
@@ -765,6 +766,7 @@ export default {
     if ((path === "/" || path === "/index.html") && env.ASSETS) {
       const asset = new URL(full ? "/index.html" : "/status.html", url);
       if (!full && vehicle) asset.searchParams.set("mode", "vehicle");
+      asset.searchParams.set("__v", String(Date.now()));
       const assetResponse = await env.ASSETS.fetch(new Request(asset, request));
       const body = !full && vehicle && method !== "HEAD" ? (await assetResponse.text())
         .replace('<html lang="ru">', '<html lang="ru" data-profile="vehicle">') : assetResponse.body;

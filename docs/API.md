@@ -176,7 +176,8 @@
 - `POST /api/camera/stream/ws-token` — короткоживущий токен потока.
 - `WS /api/camera/stream/ws` — видеопоток.
 - `POST /api/camera/request`, `GET /api/camera/frame` — запрос и получение кадра.
-- `GET/PUT /api/camera/device/stream` — состояние потока устройства.
+- `POST /api/camera/stream/start` — аренда с `view`, `transport` и `quality` (`0..2`).
+- `GET/PUT /api/camera/device/stream` — состояние потока устройства и приём кадра.
 - `POST /api/camera/device/poll`, `PUT /api/camera/device/frame` — обмен кадрами.
 - `WS /api/wake/ws`, `POST /api/wake/send`, `GET /api/wake/log` — канал пробуждения и журнал.
 - `GET /api/camera/device/key` — выдача ключа камеры устройству; `404 camera_disabled`, если ключ не задан.

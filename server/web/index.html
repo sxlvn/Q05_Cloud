@@ -56,6 +56,8 @@ body{
   text-rendering:optimizeLegibility;user-select:none;
 }
 
+[hidden]{display:none!important}
+
 /* ═════════════ каркас ═════════════ */
 .app{
   min-height:100vh;
@@ -315,9 +317,8 @@ body{
 .settings-actions{display:flex;justify-content:flex-end;gap:.5rem;align-items:center;flex-wrap:wrap}
 .settings-heading h2{margin-right:auto}
 .settings-heading .telemetry-refresh{flex:0 0 auto}
-.settings-note{margin:.1rem 0 .55rem;font-size:.78rem;line-height:1.3;color:var(--text-3)}
 .light-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-#settingsGroups{display:grid;gap:.65rem}
+#settingsGroups{display:grid;gap:.65rem;align-items:start}
 #settingsSheet .sheet__in{width:min(960px,100%)}
 .settings-card{padding:1rem;gap:.75rem}
 .settings-card h3{margin:0;font-size:1rem;font-weight:650}
@@ -661,6 +662,9 @@ body{
 
 #healthHelpDialog{place-items:center center;padding:16px}
 #healthHelpDialog .sheet__in{width:min(420px,100%);border-radius:1.3rem;padding:1.2rem;max-height:80vh;overflow:auto;gap:.9rem}
+#healthHelpText p{margin:0 0 .7rem}
+#healthHelpText p:last-child{margin-bottom:0}
+#healthHelpText b{color:var(--text,#e8eef6);font-weight:650}
 /* Компактный «Здоровье» */
 .health-card{padding:12px 14px;margin-bottom:10px;border-radius:16px}
 .health-card__head{font-size:.82rem;gap:6px}
@@ -1144,6 +1148,19 @@ input[type="date"],input[type="time"],input[type="datetime-local"],input[type="m
 /* Подогрев батареи */
 .heat-card{gap:14px}
 .heat-card__head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#heatSheet .heat-temp-card{display:flex;flex-direction:column;gap:10px;padding-bottom:14px}
+.heat-temp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.heat-temp-title{display:flex;align-items:center;gap:8px;min-width:0;font-size:.9rem;font-weight:600;color:var(--text,#e8eef6);line-height:1.25}
+.heat-temp-icon{width:20px;height:20px;flex:none;color:var(--text-2,#9aa4b2);stroke-width:1.75}
+.heat-temp-card .sheet-refresh{width:40px;height:40px;flex:none;border-radius:12px;background:rgba(255,255,255,.04)}
+.heat-temp-card .sheet-refresh svg{width:20px;height:20px}
+.heat-temp-value{order:1;font-size:42px;font-weight:700;line-height:1.05;letter-spacing:-.03em;color:var(--text,#e8eef6);font-variant-numeric:tabular-nums;transition:color .15s ease}
+.heat-temp-value.is-empty{font-size:1rem;font-weight:500;letter-spacing:0;color:var(--text-3,#7d8794)}
+.heat-temp-time{order:3;margin-top:18px;font-size:.76rem;line-height:1.3;color:var(--text-3,#7d8794);min-height:1.3em}
+.heat-temp-error{order:2;font-size:.76rem;line-height:1.3;color:#f0b4b4;min-height:1.3em}
+.heat-temp-error[hidden]{display:none}
+#heatSheet .heat-card__head .heat-card__state{margin-inline-start:auto;text-align:right;white-space:nowrap}
+@media (max-width:390px){.heat-temp-value{font-size:40px}}
 .heat-card__info{display:grid;gap:6px;min-width:0}
 .heat-toggle{flex:0 0 auto}
 .heat-time-field{display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -1189,8 +1206,14 @@ input[type="date"],input[type="time"],input[type="datetime-local"],input[type="m
 #cameraStatus{color:var(--text-2);font-size:.82rem;line-height:1.35;margin:0;text-align:center}
 .camera-zoom{display:flex;align-items:center;justify-content:center;gap:8px}
 .camera-zoom button{min-width:44px;min-height:40px;font-size:1rem}
-#cameraToggle,#cameraLive{width:100%;min-height:44px}
-#cameraLive{margin-top:8px}
+.camera-quality{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0}
+.camera-quality button{width:36px;height:36px;border-radius:50%;border:1px solid var(--stroke-strong);background:var(--surface);color:inherit;font-size:1.15rem;line-height:1;cursor:pointer}
+.camera-quality button:disabled{opacity:.35}
+#cameraQualityLabel{font-size:.8rem;color:var(--text-2,#9aa4b2);min-width:150px;text-align:center}
+.camera-quality-centered{display:flex;justify-content:center;margin:4px 0}
+.camera-quality-centered .camera-tabs{padding:0;flex-wrap:nowrap;justify-content:center;gap:8px}
+.camera-quality-centered .camera-tabs button{flex:0 1 auto;min-width:96px;min-height:38px;padding:6px 10px;font-size:.8rem}
+#cameraToggle{width:100%;min-height:44px}
 .camera-overlay--full{align-items:stretch !important;padding:0 !important}
 .camera-overlay--full .camera-card{height:100dvh;max-height:100dvh;max-width:100%;border-radius:0;border:0;
   padding-top:env(safe-area-inset-top, 0px) !important}
@@ -1264,22 +1287,18 @@ input[type="date"],input[type="time"],input[type="datetime-local"],input[type="m
   border-right:2px solid var(--text-2,#9aa4b2);border-bottom:2px solid var(--text-2,#9aa4b2);
   transform:rotate(45deg);transition:transform .2s}
 #settingsGroups .ui-collapse[open]>summary::after{transform:rotate(-135deg);margin-top:-4px}
-@media (max-width:360px){
-  #settingsGroups .settings-row--seg{grid-template-columns:1fr;gap:6px}
-  #settingsGroups .settings-row--seg dd.settings-control{justify-self:stretch;max-width:100%;width:100%;justify-content:flex-start}
-  #settingsGroups .settings-row--seg .settings-seg{width:100%}
+#settingsGroups .settings-rows{gap:0;white-space:normal;word-break:normal;overflow-wrap:normal}
+#settingsGroups .settings-row[hidden]{display:none}
+#settingsGroups .settings-row--seg{grid-template-columns:minmax(0,1fr);gap:6px}
+#settingsGroups .settings-row--seg dd.settings-control{justify-self:stretch;max-width:none;width:100%}
+#settingsGroups .settings-seg{box-sizing:border-box;width:100%}
+#settingsGroups .settings-seg button{white-space:normal;word-break:normal;overflow-wrap:normal}
+@media(min-width:720px){
+  #settingsSheet{place-items:center;padding:16px;box-sizing:border-box}
+  #settingsSheet .sheet__in{border-radius:1.3rem;max-height:100%;overscroll-behavior:contain}
 }
-
-/* Настройки ГУ: компактные сегменты и стек на узких экранах */
-#settingsGroups .settings-rows{gap:0}
-#settingsGroups .settings-seg button{white-space:nowrap;font-size:.68rem}
-@media (max-width:480px){
-  #settingsGroups .settings-row--seg{grid-template-columns:1fr;gap:6px}
-  #settingsGroups .settings-row--seg dd.settings-control{justify-self:stretch;max-width:100%;width:100%;justify-content:flex-start}
-  #settingsGroups .settings-row--seg .settings-seg{width:100%}
-}
-@media (max-width:360px){
-  #settingsGroups .settings-seg button{font-size:.64rem;padding:4px 2px}
+@media(max-width:360px){
+  #settingsGroups .settings-seg button{font-size:.64rem;padding-inline:2px}
 }
 
 /* Аккордеон настроек ГУ */
@@ -1290,6 +1309,45 @@ input[type="date"],input[type="time"],input[type="datetime-local"],input[type="m
 #settingsGroups .ui-collapse>summary::-webkit-details-marker{display:none}
 #settingsGroups .ui-collapse>summary:focus-visible{outline:2px solid rgba(46,204,113,.55);outline-offset:-2px}
 
+.v12-hero{display:grid;gap:6px;padding:13px 15px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.v12-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.v12-volt{font-size:2.4rem;font-weight:700;letter-spacing:-.02em;line-height:1.05;color:var(--text,#e8eef6)}
+.v12-volt--empty{color:var(--text-3,#7d8794)}
+.v12-badge{flex:0 1 auto;max-width:64%;font-size:.7rem;line-height:1.25;padding:5px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:var(--text-2,#9aa4b2);white-space:normal;text-align:right}
+.v12-badge--ok{color:#9ef0c0;border-color:rgba(46,204,113,.45);background:rgba(46,204,113,.12)}
+.v12-badge--bad{color:#ff9d9d;border-color:rgba(255,77,79,.55);background:rgba(255,77,79,.14)}
+.v12-timer{font-size:.86rem;line-height:1.35;color:var(--text-2,#9aa4b2)}
+.v12-updated{font-size:.74rem;line-height:1.3;color:var(--text-3,#7d8794)}
+.v12-label{margin:10px 0 5px;font-size:.78rem;color:var(--text-3,#7d8794)}
+.v12-tabs{display:flex;gap:6px;margin-bottom:6px}
+.v12-tabs button{flex:1;min-height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:transparent;color:var(--text-2,#9aa4b2);font:inherit;font-size:.78rem;cursor:pointer}
+.v12-tabs button.active{background:rgba(46,204,113,.16);border-color:rgba(46,204,113,.4);color:#9ef0c0}
+.v12-chartwrap{position:relative}
+.v12-chart{position:relative;min-height:190px;overflow:hidden;padding:8px 4px 2px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+.v12-chart-empty{padding:72px 10px;text-align:center;font-size:.8rem;color:var(--text-3,#7d8794)}
+.v12-plot{display:grid;grid-template-columns:34px minmax(0,1fr);height:150px}
+.v12-y{position:relative;height:150px}
+.v12-y span{position:absolute;right:5px;transform:translateY(-50%);font-size:9px;line-height:1;color:var(--text-3,#7d8794);white-space:nowrap}
+.v12-area{position:relative;height:150px;min-width:0}
+.v12-grid{position:absolute;inset:0;pointer-events:none}
+.v12-grid i{position:absolute;left:0;right:0;height:1px;background:rgba(255,255,255,.08)}
+.v12-bars{position:absolute;inset:0;display:grid;align-items:end;gap:3px;padding:0 2px}
+.v12-slot{flex:1 1 0;height:100%;display:flex;align-items:flex-end;justify-content:center;min-width:0;position:relative}
+.v12-bar{width:72%;max-width:16px;min-height:1px;background:var(--ok,#34c759);border-radius:4px 4px 0 0}
+.v12-bar--warn{background:#e0b341}
+.v12-bar--bad{background:#ff5a5f}
+#v12Min.v12-val--warn,#v12Max.v12-val--warn{color:#e0b341}
+#v12Min.v12-val--bad,#v12Max.v12-val--bad{color:#ff5a5f}
+#v12Min.v12-val--ok,#v12Max.v12-val--ok{color:var(--ok,#34c759)}
+.v12-xlabels{position:relative;height:20px;margin-left:34px}
+.v12-xlabels span{position:absolute;top:4px;transform:translateX(-50%);font-size:9px;line-height:1;color:var(--text-3,#7d8794);white-space:nowrap}
+.v12-tip{position:absolute;z-index:5;pointer-events:none;padding:6px 8px;border-radius:9px;background:rgba(10,14,20,.94);border:1px solid rgba(255,255,255,.16);color:var(--text,#e8eef6);font-size:.72rem;line-height:1.35;white-space:nowrap;transform:translate(-50%,-100%)}
+.v12-minmax{display:flex;gap:8px;margin-top:8px}
+.v12-mm{flex:1 1 0;min-width:0;padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.v12-mm span{font-size:.72rem;color:var(--text-3,#7d8794)}
+.v12-mm b{font-size:.92rem;font-weight:600}
+.v12-actions{display:flex;gap:8px;margin-top:10px}
+.v12-actions .sheet__save{flex:1}
 /* ===== Свет и зеркала: плитки режимов ===== */
 .light-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .light-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:96px;
@@ -1583,6 +1641,11 @@ input[type="date"],input[type="time"],input[type="datetime-local"],input[type="m
           <span class="tile__ico" aria-hidden="true"><svg><use href="#i-bolt"/></svg></span>
           <span class="tile__text"><span class="tile__k">Подогрев АКБ</span><span class="tile__v" id="tHeat">нет данных</span></span>
         </button>
+
+        <button class="tile" type="button" data-cmd="v12" aria-haspopup="dialog" aria-controls="v12Sheet">
+          <span class="tile__ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="17" width="50" height="32" rx="4"/><path d="M14 17V11H23V17 M41 17V11H50V17"/><path d="M14 33H26 M38 33H50 M44 27V39"/></svg></span>
+          <span class="tile__text"><span class="tile__k">АКБ 12 В</span><span class="tile__v" id="tV12">нет данных</span></span>
+        </button>
         <button class="tile" type="button" data-cmd="health" aria-haspopup="dialog" aria-controls="healthSheet">
           <span class="tile__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span>
           <span class="tile__text"><span class="tile__k">Здоровье АКБ</span><span class="tile__v" id="tHealth">SOH —</span></span>
@@ -1609,7 +1672,7 @@ input[type="date"],input[type="time"],input[type="datetime-local"],input[type="m
         </button>
         <button class="tile" type="button" data-cmd="sentry" id="sentryControl" disabled>
           <span class="tile__ico" aria-hidden="true"><svg><use href="#i-shield"/></svg></span>
-          <span class="tile__text"><span class="tile__k" id="sentryAction">Охрана</span><span class="tile__v" id="tSentry">нет данных</span></span>
+          <span class="tile__text"><span class="tile__k" id="sentryAction">Сторож</span><span class="tile__v" id="tSentry">нет данных</span></span>
         </button>
         <button class="tile" type="button" data-cmd="camera" aria-controls="cameraCard" aria-haspopup="dialog">
           <span class="tile__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span>
@@ -1677,23 +1740,32 @@ input[type="date"],input[type="time"],input[type="datetime-local"],input[type="m
     <dialog class="sheet" id="heatSheet" aria-labelledby="heatTitle">
       <div class="sheet__in">
         <div class="sheet-heading"><h2 id="heatTitle">Подогрев АКБ</h2><button class="sheet-close" type="button" data-sheet-close aria-label="Закрыть окно подогрева">×</button></div>
-        <div class="ui-group heat-card">
-          <div class="heat-card__title">Текущая средняя температура батареи</div>
-          <div class="heat-card__state" id="heatBatteryTemperature" role="status">Нет данных</div>
-          <div class="heat-card__state" id="heatBatteryTemperatureTime"></div>
+        <div class="ui-group heat-card heat-temp-card">
+          <div class="heat-temp-head">
+            <div class="heat-temp-title">
+              <svg class="heat-temp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.76V5a2 2 0 0 0-4 0v9.76a4 4 0 1 0 4 0z"/><path d="M12 9v5"/></svg>
+              <span>Средняя температура батареи</span>
+            </div>
+            <button class="sheet-refresh" id="heatTempRefresh" type="button" aria-label="Обновить температуру" title="Обновить температуру">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            </button>
+          </div>
+          <div class="heat-temp-value is-empty" id="heatBatteryTemperature" role="status">Нет данных</div>
+          <div class="heat-temp-time" id="heatBatteryTemperatureTime"></div>
+          <div class="heat-temp-error" id="heatTempUpdateStatus" role="status" hidden>Не удалось обновить</div>
         </div>
         <div class="ui-group heat-card" id="pulsePreheatCard" hidden>
-          <div class="heat-card__title">Импульсный подогрев</div>
-          <div class="heat-card__state" id="pulsePreheatState" role="status"></div>
-          <button class="sheet__save" id="pulsePreheatStart" type="button">Запустить сейчас</button>
-          <button class="sheet__save" id="pulsePreheatStop" type="button">Остановить</button>
+          <div class="heat-card__head">
+            <div class="heat-card__title">Импульсный подогрев</div>
+            <div class="heat-card__state" id="pulsePreheatState" role="status"></div>
+          </div>
+          <button class="sheet__save" id="pulsePreheatToggle" type="button">Запустить подогрев</button>
           <span class="telemetry-result" id="pulsePreheatResult" role="status"></span>
         </div>
         <div class="ui-group heat-card">
           <div class="heat-card__head">
             <div class="heat-card__info">
               <div class="heat-card__title">Подогрев по расписанию</div>
-              <div class="heat-card__state" id="heatActual">Нет данных</div>
             </div>
             <label class="ui-switch heat-toggle"><input type="checkbox" id="heatToggle" aria-label="Подогрев по расписанию"><i></i></label>
           </div>
@@ -1851,7 +1923,7 @@ input[type="date"],input[type="time"],input[type="datetime-local"],input[type="m
     <dialog class="sheet" id="healthHelpDialog" aria-labelledby="healthHelpTitle">
       <div class="sheet__in">
         <div class="sheet-heading"><h2 id="healthHelpTitle">Пояснение</h2><button class="sheet-close" type="button" data-sheet-close aria-label="Закрыть">×</button></div>
-        <p id="healthHelpText" style="margin:0 0 14px;line-height:1.5;color:var(--text-2,#9aa4b2)"></p>
+        <div id="healthHelpText" style="margin:0 0 14px;line-height:1.5;color:var(--text-2,#9aa4b2)"></div>
         <button class="sheet__save" type="button" onclick="document.getElementById('healthHelpDialog').close()">Понятно</button>
       </div>
     </dialog>
@@ -1905,8 +1977,47 @@ input[type="date"],input[type="time"],input[type="datetime-local"],input[type="m
             <span class="light-tile__label">Сложить</span>
           </button>
         </div>
-        <div class="light-note" id="mirrorStatus" hidden>Данные о положении зеркал недоступны</div>
+        <div class="light-note" id="mirrorStatus">Управление зеркалами — только при включённом зажигании. Складывание и раскладывание идёт вместе с центральным замком; на выключенной машине зеркала складываются автоматически, состояние машина не отдаёт.</div>
         <span class="telemetry-result" id="mirrorCommandResult" role="status"></span>
+      </div>
+    </dialog>
+    <dialog class="sheet" id="v12Sheet" aria-labelledby="v12Title">
+      <div class="sheet__in">
+        <div class="sheet-heading"><h2 id="v12Title">АКБ 12 В</h2><button class="sheet-close" type="button" data-sheet-close aria-label="Закрыть АКБ 12 В">×</button></div>
+        <div class="v12-hero">
+          <div class="v12-row">
+            <div class="v12-volt" id="v12Volt">— В</div>
+            <div class="v12-badge" id="v12Fault">нет данных</div>
+          </div>
+          <div class="v12-timer" id="v12Timer">Таймер подзарядки · выключен</div>
+          <div class="v12-updated" id="v12Updated">нет данных</div>
+        </div>
+        <div class="v12-label">История напряжения</div>
+        <div class="v12-tabs" role="tablist">
+          <button type="button" data-v12-hist="24" class="active" role="tab" aria-selected="true">24 часа</button>
+          <button type="button" data-v12-hist="7" role="tab" aria-selected="false">7 дней</button>
+        </div>
+        <div class="v12-chartwrap">
+          <div class="v12-chart" id="v12Hist"></div>
+          <div class="v12-tip" id="v12Tip" hidden></div>
+        </div>
+        <div class="v12-minmax">
+          <div class="v12-mm"><span>мин</span><b id="v12Min">—</b></div>
+          <div class="v12-mm"><span>макс</span><b id="v12Max">—</b></div>
+        </div>
+        <div class="v12-label">Длительность подзарядки</div>
+        <div class="ui-seg" id="v12Dur" role="group" aria-label="Длительность подзарядки" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+          <button type="button" data-v12-min="5">5 мин</button>
+          <button type="button" data-v12-min="10" class="active">10 мин</button>
+          <button type="button" data-v12-min="15">15 мин</button>
+          <button type="button" data-v12-min="20">20 мин</button>
+          <button type="button" data-v12-min="30">30 мин</button>
+        </div>
+        <div class="v12-actions">
+          <button class="sheet__save" type="button" id="v12Start">Подзарядить</button>
+          <button class="sheet__save sheet__save--ghost" type="button" id="v12Stop">Остановить</button>
+        </div>
+        <span class="telemetry-result" id="v12CommandResult" role="status"></span>
       </div>
     </dialog>
     <dialog class="sheet" id="findSheet" aria-labelledby="findTitle">
@@ -2084,7 +2195,7 @@ input[type="date"],input[type="time"],input[type="datetime-local"],input[type="m
           <label><input type="checkbox" value="climate-on" checked> Климат включился</label>
           <label><input type="checkbox" value="climate" checked> Климат выключился</label>
           <label><input type="checkbox" value="charge" checked> Зарядка завершилась</label>
-          <label><input type="checkbox" value="sentry" checked> Охрана включилась или выключилась</label>
+          <label><input type="checkbox" value="sentry" checked> Сторож включился или выключился</label>
           <label><input type="checkbox" value="windows-open" checked> Открытое окно</label>
         </fieldset>
         <button class="sheet__save" id="pushSave" type="button">Сохранить</button>
@@ -2101,7 +2212,6 @@ input[type="date"],input[type="time"],input[type="datetime-local"],input[type="m
           </button>
           <button class="sheet-close" type="button" data-sheet-close aria-label="Закрыть настройки ГУ">×</button>
         </div>
-        <p class="settings-note">Эти настройки применяются при включении зажигания</p>
         <span class="telemetry-result" id="settingsStatus" role="status"></span>
         <div id="settingsGroups"></div>
 
@@ -2124,7 +2234,7 @@ input[type="date"],input[type="time"],input[type="datetime-local"],input[type="m
       </div>
       <div class="camera-content">
         <div class="camera-picture" id="cameraPicture">
-          <div class="camera-placeholder" id="cameraPlaceholder" hidden></div>
+          <div class="camera-placeholder" id="cameraPlaceholder"></div>
           <canvas id="cameraFrame" role="img" aria-label="Кадр с видеорегистратора" hidden></canvas>
         </div>
         <p id="cameraStatus" role="status"></p>
@@ -2132,6 +2242,13 @@ input[type="date"],input[type="time"],input[type="datetime-local"],input[type="m
           <button type="button" class="telemetry-refresh" id="cameraZoomOut" aria-label="Уменьшить масштаб" disabled>−</button>
           <button type="button" class="telemetry-refresh" id="cameraZoomReset" aria-label="Сбросить масштаб" disabled>1×</button>
           <button type="button" class="telemetry-refresh" id="cameraZoomIn" aria-label="Увеличить масштаб" disabled>+</button>
+        </div>
+        <div class="camera-quality-centered" aria-label="Качество видео">
+          <div class="camera-tabs" role="group" aria-label="Качество видео">
+            <button type="button" data-camera-quality="0" aria-pressed="false">Низкое</button>
+            <button type="button" data-camera-quality="1" aria-pressed="true">Среднее</button>
+            <button type="button" data-camera-quality="2" aria-pressed="false">Высокое</button>
+          </div>
         </div>
         <button type="button" class="sheet__save sheet__save--ghost" id="cameraToggle" disabled>Смотреть</button>
         <button type="button" class="sheet__save sheet__save--ghost" id="cameraLive" disabled hidden>Смотреть</button>
@@ -2293,7 +2410,9 @@ function demoStateSettings(){
     "ac-allowed": "1",
     "voice-events": "1", "voice-out": "cabin", "voice-vol-cabin": "55", "voice-vol-out": "45",
     "voice-charge-plug": "1", "voice-charge-start": "1", "voice-charge-end": "1", "voice-charge-cut": "0",
-    "voice-doors": "1", "voice-trunk": "1", "voice-tires": "0", "voice-flags": "1101"
+    "voice-doors": "1", "voice-trunk": "1", "voice-tires": "0", "voice-flags": "1101",
+    "light-mode": "1", "voice-charge-schedule-on": "0",
+    "voice-charge-schedule-start": "08:00", "voice-charge-schedule-end": "23:00"
   };
 }
 function demoStateBase(){
@@ -2308,7 +2427,7 @@ function demoStateBase(){
     seatHeatFl: 1, seatHeatFr: 0, seatVentFl: 0, seatVentFr: 2,
     locked: true, windows: "closed", windowsPer: [0,0,0,0], winRaw: 0, windowControl: true,
     headlights: false, headlightControl: "auto", lightMode: "auto", mirrorsFolded: true,
-    trunk: 0, sentry: false, sentryVehicle: true, sentryModeResult: "Демо: охрана выключена",
+    trunk: 0, sentry: false, sentryVehicle: true, sentryModeResult: "Демо: сторож выключен",
     chargeLimit: 90, book: true, departure: "09:30",
     plugged: true, charging: true, chargeMetrics: { kw: 6.8, volts: 398, amps: 17 },
     tpms: [2.5, 2.4, 2.4, 2.5], tpmsTemp: [-5, -7, -8, -8],
@@ -2419,6 +2538,9 @@ function demoApplyCommand(cmdStr){
       key = key.replace(/^pref\./, "");
       const val = settingParts.slice(2).join(" ");
       if(key) demo.settingsSnapshot.settings[key] = val;
+      if(key === "light-mode" || key === chargeScheduleToggle || chargeScheduleTimes.includes(key)){
+        return demoReply(cmdStr,true,"Настройка записана");
+      }
       break;
     }
     case "gps": {
@@ -2798,8 +2920,8 @@ function ruCmd(raw){
     const airflowCode = Number(low.slice(16).trim());
     return "Направление обдува — " + (CLIMATE_AIRFLOW_LABELS[airflowCode] || "режим " + airflowCode);
   }
-  if(low === "sentry") return "Охрана — включить";
-  if(low === "sentry off") return "Охрана — выключить";
+  if(low === "sentry") return "Сторож — включить";
+  if(low === "sentry off") return "Сторож — выключить";
   const chargeLimit = /^chargelimit\s+(\d{1,3})\s*%?$/.exec(low);
   if(chargeLimit) return "Лимит заряда — " + chargeLimit[1] + " %";
   if(low.startsWith("log")) return "Просмотр журнала";
@@ -3011,6 +3133,243 @@ function renderHeadlights(){
     $("lightTileLabel").textContent = "Свет";
   }
 }
+let v12Minutes = 10;
+let v12Deadline = 0;
+let v12HistMode = "24";
+function v12mmss(sec){
+  sec = Math.max(0, Number(sec) || 0);
+  return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+}
+function v12hhmm(ts){
+  if(!ts) return "—";
+  const d = new Date(Number(ts));
+  return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+}
+function renderV12Duration(){
+  document.querySelectorAll("[data-v12-min]").forEach(b=>{
+    b.classList.toggle("active", Number(b.dataset.v12Min) === v12Minutes);
+  });
+}
+function v12Tick(){
+  const el = $("v12Timer");
+  if(el === missingEl) return;
+  if(!v12Deadline){ el.textContent = "Таймер подзарядки · выключен"; return; }
+  const left = Math.max(0, Math.round((v12Deadline - Date.now()) / 1000));
+  const total = Number(window.__state?.v12?.minutes) || 0;
+  if(left <= 0){ el.textContent = "Таймер подзарядки · завершён"; v12Deadline = 0; return; }
+  el.textContent = "Таймер подзарядки · " + v12mmss(left) + (total ? " из " + total + " мин" : "");
+}
+setInterval(v12Tick, 1000);
+function v12fmtDate(ts){
+  const d = new Date(Number(ts) * 1000);
+  const p = n => String(n).padStart(2, "0");
+  return p(d.getDate()) + "." + p(d.getMonth() + 1) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+function v12fmtTime(ts){
+  const d = new Date(Number(ts) * 1000);
+  const p = n => String(n).padStart(2, "0");
+  return p(d.getHours()) + ":" + p(d.getMinutes());
+}
+function v12localHour(ts){
+  const d = new Date(Number(ts) * 1000);
+  return String(d.getHours()).padStart(2, "0") + ":00";
+}
+function v12localDate(ts){
+  const d = new Date(Number(ts) * 1000);
+  const p = n => String(n).padStart(2, "0");
+  return p(d.getDate()) + "." + p(d.getMonth() + 1);
+}
+function v12periodLabel(ts, stepSec, mode24){
+  const a = new Date(Number(ts) * 1000);
+  const b = new Date((Number(ts) + stepSec) * 1000);
+  const p = n => String(n).padStart(2, "0");
+  if(mode24) return p(a.getHours()) + ":00–" + p(b.getHours()) + ":00";
+  return p(a.getDate()) + "." + p(a.getMonth() + 1) + " " + p(a.getHours()) + ":00–" + p(b.getDate()) + "." + p(b.getMonth() + 1) + " " + p(b.getHours()) + ":00";
+}
+function v12aggregate(src, start, step, count){
+  const slots = [];
+  for(let i = 0; i < count; i++) slots.push({sum:0, n:0, min:null, max:null});
+  for(const it of src){
+    const t = Number(it[0]);
+    const idx = Math.floor((t - start) / step);
+    if(idx < 0 || idx >= count) continue;
+    const s = slots[idx];
+    // В s24/s7 среднее приходит в десятых вольта (115.7), а min/max — в
+    // вольтах (11.5). Приводим среднее к вольтам, иначе ось Y уезжает в 141 В.
+    const rawAvg = Number(it[1]);
+    const avg = rawAvg > 20 ? rawAvg / 10 : rawAvg;
+    s.sum += avg;
+    s.n += 1;
+    const mn = Number(it[2]);
+    const mx = Number(it[3]);
+    if(isFinite(mn) && (s.min === null || mn < s.min)) s.min = mn;
+    if(isFinite(mx) && (s.max === null || mx > s.max)) s.max = mx;
+  }
+  return slots.map(s => ({avg: s.n ? s.sum / s.n : null, min: s.min, max: s.max}));
+}
+function renderV12Hist(v){
+  const box = $("v12Hist"), tip = $("v12Tip");
+  if(box === missingEl) return;
+  if(tip !== missingEl){ tip.hidden = true; }
+  const minEl = $("v12Min"), maxEl = $("v12Max");
+  const mode24 = v12HistMode === "24";
+  const now = Math.floor(Date.now() / 1000);
+  let start, step, count;
+  if(mode24){
+    const d = new Date();
+    d.setMinutes(0, 0, 0);
+    start = Math.floor(d.getTime() / 1000) - 23 * 3600;
+    step = 3600;
+    count = 24;
+  } else {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    start = Math.floor(d.getTime() / 1000) - 6 * 86400;
+    step = 6 * 3600;
+    count = 28;
+  }
+  let src = mode24 ? (v && Array.isArray(v.s24) ? v.s24 : []) : (v && Array.isArray(v.s7) ? v.s7 : []);
+  if(mode24 && !src.length && v && Array.isArray(v.s7)) src = v.s7;
+  const slots = v12aggregate(src, start, step, count);
+  // Диапазон оси считаем по средним значениям столбиков, а не по
+  // историческим min/max: одиночный провал/выброс не должен растягивать
+  // шкалу и плодить десятки подписей.
+  let dataMin = Infinity, dataMax = -Infinity;
+  for(const s of slots){
+    if(s.avg === null) continue;
+    if(s.avg < dataMin) dataMin = s.avg;
+    if(s.avg > dataMax) dataMax = s.avg;
+  }
+  const minV = v && (mode24 ? v.min24 : v.min7);
+  const maxV = v && (mode24 ? v.max24 : v.max7);
+  const v12Tone = value => value == null ? "" : (Number(value) >= 12.4 ? " v12-val--ok" : Number(value) >= 12.0 ? " v12-val--warn" : " v12-val--bad");
+  if(minEl !== missingEl){
+    minEl.textContent = minV != null ? Number(minV).toFixed(1) + " В" : "—";
+    minEl.className = v12Tone(minV).trim();
+  }
+  if(maxEl !== missingEl){
+    maxEl.textContent = maxV != null ? Number(maxV).toFixed(1) + " В" : "—";
+    maxEl.className = v12Tone(maxV).trim();
+  }
+  // Ось Y жёстко: 10..15 В, ровно [10,11,12,13,14,15]. Автогенерации нет.
+  // Если реальные значения выходят за диапазон — добавляем целые деления
+  // с шагом 1 В (только в эту сторону).
+  const ticks = [10, 11, 12, 13, 14, 15];
+  if(isFinite(dataMin) && dataMin < 10){
+    for(let v = Math.floor(dataMin); v < 10; v += 1) ticks.unshift(v);
+  }
+  if(isFinite(dataMax) && dataMax > 15){
+    for(let v = 16; v <= Math.ceil(dataMax); v += 1) ticks.push(v);
+  }
+  const yMin = ticks[0];
+  const yMax = ticks[ticks.length - 1];
+  const labels = [];
+  const grid = [];
+  for(const val of ticks){
+    const top = (yMax - val) / (yMax - yMin) * 100;
+    labels.push('<span style="top:' + top.toFixed(2) + '%">' + val + ' В</span>');
+    grid.push('<i style="top:' + top.toFixed(2) + '%"></i>');
+  }
+  let bars = "", xlabels = "";
+  const labelEvery = (box.clientWidth || 360) < 300 ? 8 : 4;
+  for(let i = 0; i < count; i++){
+    const slot = slots[i];
+    const left = (i + 0.5) / count * 100;
+    const isLabel = i % labelEvery === 0;
+    if(isLabel){
+      const t = start + i * step;
+      const text = mode24 ? v12localHour(t) : v12localDate(t);
+      xlabels += '<span style="left:' + left.toFixed(2) + '%">' + text + '</span>';
+    }
+    let h = 0;
+    if(slot.avg !== null){
+      h = Math.max(0, Math.min(100, (slot.avg - yMin) / (yMax - yMin) * 100));
+    }
+    const has = slot.avg !== null;
+    const barPx = Math.round(h * 1.5); // 150 px plot height
+    // Норма ≥12,4 В — зелёный; 12,0–12,4 — жёлтый; <12,0 — красный.
+    const barTone = !has ? "" : slot.avg >= 12.4 ? "" : slot.avg >= 12.0 ? " v12-bar--warn" : " v12-bar--bad";
+    bars += '<div class="v12-slot" data-i="' + i + '">' +
+      (has ? '<div class="v12-bar' + barTone + '" style="height:' + barPx + 'px"></div>' : '') +
+      '</div>';
+  }
+  box.textContent = "";
+  box.innerHTML = '<div class="v12-plot"><div class="v12-y">' + labels.join("") + '</div>' +
+    '<div class="v12-area"><div class="v12-grid">' + grid.join("") + '</div>' +
+    '<div class="v12-bars" style="grid-template-columns:repeat(' + count + ',minmax(0,1fr))">' + bars + '</div></div></div>' +
+    '<div class="v12-xlabels">' + xlabels + '</div>';
+
+  const wrap = box.parentElement || box;
+  const showTip = (slotIndex, clientX) => {
+    const slot = slots[slotIndex];
+    if(!slot || slot.avg === null) return;
+    const t = start + slotIndex * step;
+    const range = (slot.min !== null ? slot.min.toFixed(1) : "—") + "–" + (slot.max !== null ? slot.max.toFixed(1) : "—");
+    const tone = slot.avg >= 12.4 ? "норма" : slot.avg >= 12.0 ? "ниже нормы" : "критично";
+    tip.textContent = v12periodLabel(t, step, mode24) + " · " + slot.avg.toFixed(1) + " В (" + range + ") · " + tone;
+    tip.hidden = false;
+    const rect = wrap.getBoundingClientRect();
+    const left = rect.width * (slotIndex + 0.5) / count;
+    tip.style.left = Math.max(14, Math.min(rect.width - 14, left)) + "px";
+    tip.style.top = "52px";
+  };
+  box.querySelectorAll(".v12-slot").forEach(el => {
+    el.addEventListener("click", (ev) => showTip(Number(el.dataset.i), ev.clientX));
+    el.addEventListener("mouseenter", (ev) => showTip(Number(el.dataset.i), ev.clientX));
+    el.addEventListener("touchstart", (ev) => {
+      const t = ev.touches && ev.touches[0];
+      showTip(Number(el.dataset.i), t ? t.clientX : 0);
+    }, {passive: true});
+  });
+}
+function renderV12(){
+  const st = window.__state || {};
+  const v = st.v12 || null;
+  const stale = !v || v.stale === true || typeof v.volts !== "number";
+  const voltTxt = stale ? "— В" : (Math.round(v.volts * 10) / 10).toFixed(1) + " В";
+  const tile = $("tV12");
+  if(tile !== missingEl) tile.textContent = voltTxt;
+  const voltEl = $("v12Volt");
+  if(voltEl !== missingEl){
+    voltEl.textContent = voltTxt;
+    voltEl.classList.toggle("v12-volt--empty", stale);
+  }
+  const upd = $("v12Updated");
+  if(upd !== missingEl){
+    if(stale) upd.textContent = v && v.measuredAt ? "последнее измерение " + v12hhmm(v.measuredAt) + " · нет свежих данных" : "нет данных";
+    else upd.textContent = "обновлено " + v12hhmm(v.measuredAt);
+  }
+  const fb = $("v12Fault");
+  if(fb !== missingEl){
+    const f = v ? v.fault : null;
+    if(f === 0){ fb.textContent = "Нет ошибок"; fb.className = "v12-badge v12-badge--ok"; }
+    else if(f === 1){ fb.textContent = "Неисправность АКБ"; fb.className = "v12-badge v12-badge--bad"; }
+    else { fb.textContent = "нет данных"; fb.className = "v12-badge"; }
+  }
+  v12Deadline = v && v.active ? Date.now() + (Number(v.remainingSec) || 0) * 1000 : 0;
+  v12Tick();
+  renderV12Hist(v);
+}
+document.querySelectorAll("[data-v12-hist]").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    v12HistMode = b.dataset.v12Hist;
+    document.querySelectorAll("[data-v12-hist]").forEach(x=>{
+      const on = x === b;
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    renderV12Hist(window.__state?.v12);
+  });
+});
+document.querySelectorAll("[data-v12-min]").forEach(b=>{
+  b.addEventListener("click", ()=>{ v12Minutes = Number(b.dataset.v12Min) || 10; renderV12Duration(); });
+});
+if($("v12Start") !== missingEl) $("v12Start").addEventListener("click", async ()=>{
+  await runVehicleAction("support12v on " + v12Minutes, $("v12CommandResult"));
+});
+if($("v12Stop") !== missingEl) $("v12Stop").addEventListener("click", async ()=>{
+  await runVehicleAction("support12v off", $("v12CommandResult"));
+});
 function renderMirrorState(){
   const st = window.__state || {};
   const folded = typeof st.mirrorsFolded === "boolean" ? st.mirrorsFolded : null;
@@ -3019,8 +3378,7 @@ function renderMirrorState(){
   if(fold !== missingEl) fold.setAttribute("aria-pressed", folded === true ? "true" : "false");
   const note = $("mirrorStatus");
   if(note !== missingEl){
-    note.hidden = folded !== null;
-    note.textContent = "Данные о положении зеркал недоступны";
+    note.hidden = false;
   }
 }
 function healthSohValue(){
@@ -3070,6 +3428,9 @@ function render(){
 
   renderHeadlights();
   renderMirrorState();
+  renderV12();
+  renderHeatBatteryTemperature();
+  renderPulsePreheat();
   $("diagNet").textContent = st.net?.type || "—";
   $("diagAt").textContent = at ? at.toLocaleString("ru-RU") : "—";
   $("diagApp").textContent = st.appVersion ? st.appVersion + " (" + st.appBuild + ")" : "—";
@@ -3152,7 +3513,7 @@ function render(){
         : st.windows ? ("Окна " + st.windows) : "Окна —",
         st.windows === "closed" ? "on" : st.windows ? "warn" : null);
   if($("chipWin")) $("chipWin").style.display = st.windows ? "" : "none";
-  setChip($("chipSentry"), st.sentry === true ? "Охрана включена" : (st.sentry === false ? "Охрана выкл" : "Охрана —"), st.sentry === true ? "on" : null);
+  setChip($("chipSentry"), st.sentry === true ? "Сторож включён" : (st.sentry === false ? "Сторож выкл" : "Сторож —"), st.sentry === true ? "on" : null);
   if($("chipSentry")) $("chipSentry").style.display = (st.sentry === true || st.sentry === false) ? "" : "none";
   setChip($("chipTrunk"), st.trunk === 0 ? "Багажник закрыт"
         : st.trunk != null ? "Багажник " + st.trunk : "Багажник —",
@@ -3199,22 +3560,19 @@ function render(){
   const sentryReported = typeof st.sentryVehicle === "boolean" && st.sentry === st.sentryVehicle;
   // Зеркала: показываем фактическое положение из телеметрии.
   if($("tMirrors") !== missingEl){
-    let storedMirrors = null;
-    try{ storedMirrors = localStorage.getItem(demoStoreKey("mirrors")); }catch(e){}
-    const foldedNow = typeof st.mirrorsFolded === "boolean" ? st.mirrorsFolded
-      : storedMirrors === "folded" ? true
-      : storedMirrors === "unfolded" ? false
-      : null;
+    const foldedNow = typeof st.mirrorsFolded === "boolean" ? st.mirrorsFolded : null;
     $("tMirrors").textContent = typeof foldedNow === "boolean"
       ? (foldedNow ? "Сложены" : "Разложены")
       : (fresh ? "Нет данных" : "Данные устарели");
   }
-  tileStatus("tSentry", st.sentry === true ? (sentryReported ? "Включена" : "Включение запрошено")
-    : st.sentry === false ? (sentryReported ? "Выключена" : "Выключение запрошено") : null,
-    sentryReported && st.sentry === true ? "active" : "");
+  // Плитка показывает состояние команды: sentryVehicle у этой машины
+  // не обновляется, из-за чего статус навсегда застревал на «запрошено».
+  tileStatus("tSentry", st.sentry === true ? "Включён"
+    : st.sentry === false ? "Выключен" : null,
+    st.sentry === true ? "active" : "");
   const sentryAvailable = typeof st.sentry === "boolean";
   $("sentryControl").disabled = !sentryAvailable;
-  $("sentryAction").textContent = "Охрана";
+  $("sentryAction").textContent = "Сторож";
   tileStatus("tHeat", st.book === true
     ? (st.departure ? "Выезд в " + st.departure : "Расписание включено")
     : st.book === false ? "Выключен" : null, "");
@@ -3228,7 +3586,10 @@ function render(){
   $("trunkControl").disabled = !trunkAvailable;
   $("trunkControl").dataset.indicator = trunkAvailable && st.trunk === 1 ? "warning" : "";
   $("trunkAction").textContent = "Багажник";
-  $("tTrunk").textContent = trunkAvailable ? (st.trunk === 0 ? "Закрыт" : "Открыт") : "Нет свежих данных";
+  const ignitionOff = st.ignition_on === false;
+  $("tTrunk").textContent = trunkAvailable
+    ? (st.trunk === 1 ? "Открыт" : ignitionOff ? "Зажигание выключено" : "Закрыт")
+    : "Нет свежих данных";
   // шины и зарядка
   const tp = st.tpms || [];
   for(let i=0;i<4;i++){
@@ -3312,8 +3673,6 @@ async function refresh(){
     window.__schedule = s.schedule || [];
     render();
     updateCommandResult(s);
-    renderHeatBatteryTemperature();
-    renderPulsePreheat();
     try { if(typeof maintOnState === "function") maintOnState(); } catch(e){}
     try { if(typeof geoOnState === "function") geoOnState(); } catch(e){}
     return s;
@@ -3372,7 +3731,9 @@ function updateCommandResult(report){
   const history = report.history || [];
   const hasEvent = verb=>history.some(event=>event.text?.startsWith(verb + " #" + id + ":"));
   const reply = report.commandReplies?.find(item=>item.id === id);
-  const result = $("commandResult");
+  const pulse = /^pulse_preheat /.test(cmd);
+  const result = pulse ? $("pulsePreheatResult") : $("commandResult");
+  if(result === missingEl) return;
   if(reply){
     if(cmd.startsWith("pulse_preheat ")){
       $("pulsePreheatResult").textContent = reply.detail || "Получен ответ ГУ";
@@ -3381,14 +3742,19 @@ function updateCommandResult(report){
       return;
     }
     if(report.state?.at >= reply.at && !report.state.staleData && commandStateMatches(cmd, report.state)){
-      // Успешное подтверждение дублирует журнал — в шапке не повторяем.
-      result.textContent = "";
+      // Для подогрева показываем ответ ГУ прямо под кнопкой, в шапке — не дублируем.
+      result.textContent = pulse ? (reply.detail || "Подтверждено") : "";
       trackedCommand = null;
       return;
     }
-    // В шапке оставляем только проблемные ответы ГУ.
     const refusal = /нет подтверждения|не подтвержд|недоступ|не удал|не получ|отклон|ошибк|не принят/i
       .test(reply.detail || "");
+    if(pulse){
+      // Ответ есть — команда больше не «висит», показываем его как есть.
+      result.textContent = reply.detail || label;
+      trackedCommand = null;
+      return;
+    }
     result.textContent = refusal ? "Ответ ГУ · " + (reply.detail || label) : "";
     if(Date.now()/1000 - reply.at < 30) return;
   }else if(hasEvent("отменена")){
@@ -3435,7 +3801,11 @@ async function send(cmd, result = $("commandResult")){
         },delay);
       }
     }
-    if(result !== $("commandResult")) result.textContent = "";
+    // Не стираем статус кастомной кнопки (подогрев, сиденья и т.п.):
+    // иначе «Отправляем…» исчезает через мгновение.
+    if(result !== $("commandResult")){
+      result.textContent = (demo ? "Демо · " : "В очереди · ") + label;
+    }
     setTimeout(refresh, 1200);
     return true;
   }catch{
@@ -3931,55 +4301,167 @@ const heatTimeKey = demoStoreKey("heat-time");
 function heatLastTime(){
   try{ return localStorage.getItem(heatTimeKey) || "09:30"; }catch(e){ return "09:30"; }
 }
-function heatActualText(){
-  const st = window.__state || {};
-  if(st.book === true) return "Расписание включено";
-  if(st.book === false) return "Расписание выключено";
-  return "Нет данных";
+let pulsePreheatSending = false;
+let pulseRemainingFor = null;
+let heatTempCache = null;
+let heatTempRequest = null;
+
+function heatTempFromState(){
+  const info = parseHealthInfo(window.__state && window.__state.healthInfo);
+  if(!info) return null;
+  const value = Number(info.tempAvg);
+  if(!Number.isFinite(value)) return null;
+  const ts = Number(info.ts);
+  return {value, ts: Number.isFinite(ts) && ts > 0 ? ts : null};
+}
+function syncHeatTempFromState(){
+  const next = heatTempFromState();
+  if(!next) return;
+  if(!heatTempCache || (next.ts && (!heatTempCache.ts || next.ts >= heatTempCache.ts))){
+    heatTempCache = next;
+  }
+}
+function heatTempUpdatedText(ts){
+  if(!ts) return "";
+  const d = new Date(ts * 1000);
+  if(Number.isNaN(d.getTime())) return "";
+  const hh = String(d.getHours()).padStart(2,"0");
+  const mm = String(d.getMinutes()).padStart(2,"0");
+  return "Данные на " + String(d.getDate()).padStart(2,"0") + "." + String(d.getMonth()+1).padStart(2,"0") + "." + d.getFullYear() + " " + hh + ":" + mm;
+}
+function setHeatTempLoading(on){
+  const btn = $("heatTempRefresh");
+  if(!btn) return;
+  btn.classList.toggle("spinning", !!on);
+  btn.disabled = !!on;
+  btn.setAttribute("aria-busy", on ? "true" : "false");
+}
+function setHeatTempError(on){
+  const el = $("heatTempUpdateStatus");
+  if(!el) return;
+  el.hidden = !on;
+  if(on) el.textContent = "Не удалось обновить";
 }
 function renderHeatBatteryTemperature(){
-  const info = parseHealthInfo(window.__state?.healthInfo);
-  const average = info?.tempAvg;
-  const valid = typeof average === "number" && Number.isFinite(average);
-  $("heatBatteryTemperature").textContent = valid ? healthSigned(average) + " °C" : "Нет данных";
-  $("heatBatteryTemperatureTime").textContent = valid ? healthUpdatedText(info.ts) : "";
+  syncHeatTempFromState();
+  const valueEl = $("heatBatteryTemperature");
+  const timeEl = $("heatBatteryTemperatureTime");
+  if(!valueEl) return;
+  if(heatTempCache && Number.isFinite(heatTempCache.value)){
+    valueEl.textContent = healthSigned(heatTempCache.value) + " °C";
+    valueEl.classList.remove("is-empty");
+    if(timeEl) timeEl.textContent = heatTempUpdatedText(heatTempCache.ts);
+  }else{
+    valueEl.textContent = "Нет данных";
+    valueEl.classList.add("is-empty");
+    if(timeEl) timeEl.textContent = "";
+  }
 }
 function renderPulsePreheat(){
   const st = window.__state || {};
   const supported = st.pulsePreheatSupported === true && !demo;
-  $("pulsePreheatCard").hidden = !supported;
+  const card = $("pulsePreheatCard");
+  if(card) card.hidden = !supported;
   const fresh = st.at && !st.staleData && Date.now() / 1000 - st.at < 150;
-  const active = fresh ? st.pulsePreheatActive : null;
-  $("pulsePreheatState").textContent = active === true ? "Подогрев включён" :
-    active === false ? "Подогрев выключен" : "Состояние неизвестно";
-  $("pulsePreheatStart").disabled = !supported || active !== false || pulsePreheatSending ||
-    trackedCommand?.cmd === "pulse_preheat start";
-  $("pulsePreheatStop").disabled = !supported || !fresh || active === false || pulsePreheatSending ||
-    trackedCommand?.cmd === "pulse_preheat stop";
+  const active = fresh && st.pulsePreheatActive === true ? true :
+    fresh && st.pulsePreheatActive === false ? false : null;
+  const stateEl = $("pulsePreheatState");
+  // vc_alias_pls_heat_allow_flag оказался недостоверным: машина может
+  // показывать подогрев доступным, а флаг отдавать 0. Не блокируем по нему.
+  const rem = Number(st.pulsePreheatRemaining);
+  if(active === true && Number.isFinite(rem) && rem >= 0){
+    if(!pulseRemainingFor || pulseRemainingFor.at !== st.at || pulseRemainingFor.rem !== rem){
+      pulseRemainingFor = {at: st.at, rem: rem, until: Date.now() + rem * 1000};
+    }
+  } else {
+    pulseRemainingFor = null;
+  }
+  let remainingText = "";
+  if(active === true && pulseRemainingFor){
+    const left = Math.max(0, Math.ceil((pulseRemainingFor.until - Date.now()) / 1000));
+    const mm = Math.floor(left / 60);
+    const ss = String(left % 60).padStart(2, "0");
+    remainingText = " · " + mm + ":" + ss;
+  }
+  if(stateEl) stateEl.textContent = (active === true ? "Включён" : active === false ? "Выключен" : "Неизвестно") + remainingText;
+  const toggle = $("pulsePreheatToggle");
+  if(toggle){
+    const busy = pulsePreheatSending || trackedCommand?.cmd === "pulse_preheat start" || trackedCommand?.cmd === "pulse_preheat stop";
+    toggle.textContent = active === true ? "Остановить подогрев" : "Запустить подогрев";
+    toggle.disabled = !supported || !fresh || active === null || busy;
+  }
 }
-let pulsePreheatSending = false;
 async function sendPulsePreheat(action){
-  if(pulsePreheatSending || $("pulsePreheatCard").hidden) return;
+  if(pulsePreheatSending || $("pulsePreheatCard")?.hidden) return;
   pulsePreheatSending = true;
   renderPulsePreheat();
   try{
     const result = $("pulsePreheatResult");
-    if(await send("pulse_preheat " + action, result)) result.textContent = "Команда в очереди";
+    if(await send("pulse_preheat " + action, result)) return;
   }finally{
     pulsePreheatSending = false;
     renderPulsePreheat();
   }
 }
-$("pulsePreheatStart").onclick = () => sendPulsePreheat("start");
-$("pulsePreheatStop").onclick = () => sendPulsePreheat("stop");
+setInterval(()=>{
+  const card = $("pulsePreheatCard");
+  if(card && !card.hidden) renderPulsePreheat();
+}, 10000);
+if($("pulsePreheatToggle")) $("pulsePreheatToggle").onclick = ()=>{
+  const st = window.__state || {};
+  const fresh = st.at && !st.staleData && Date.now() / 1000 - st.at < 150;
+  if(!fresh) return;
+  if(st.pulsePreheatActive === true) sendPulsePreheat("stop");
+  else if(st.pulsePreheatActive === false) sendPulsePreheat("start");
+};
+function waitHeat(ms, signal){
+  return new Promise((resolve,reject)=>{
+    const t = setTimeout(resolve,ms);
+    if(signal) signal.addEventListener("abort",()=>{clearTimeout(t);reject(new Error("aborted"));},{once:true});
+  });
+}
+async function refreshHeatTemperature(){
+  if(heatTempRequest) return;
+  const controller = new AbortController();
+  heatTempRequest = controller;
+  const timeout = setTimeout(()=>controller.abort(), 30000);
+  setHeatTempError(false);
+  setHeatTempLoading(true);
+  const baseline = heatTempCache && heatTempCache.ts ? heatTempCache.ts : null;
+  try{
+    await settingsExchange("health", controller.signal);
+    let found = null;
+    for(let attempt=0; attempt<15; attempt++){
+      if(controller.signal.aborted) throw new Error("aborted");
+      const fresh = await api("/api/state", {headers:{"X-Token":TOKEN}, signal:controller.signal});
+      if(fresh && fresh.state) window.__state = fresh.state;
+      const info = parseHealthInfo(fresh && fresh.state && fresh.state.healthInfo);
+      const value = Number(info && info.tempAvg);
+      const ts = Number(info && info.ts);
+      if(info && Number.isFinite(value) && (!baseline || (Number.isFinite(ts) && ts > baseline))){
+        found = {value, ts: Number.isFinite(ts) && ts > 0 ? ts : null};
+        break;
+      }
+      await waitHeat(1000, controller.signal);
+    }
+    if(!found) throw new Error("no fresh data");
+    heatTempCache = found;
+    setHeatTempError(false);
+    renderHeatBatteryTemperature();
+  }catch(e){
+    if($("heatSheet") && $("heatSheet").open) setHeatTempError(true);
+  }finally{
+    clearTimeout(timeout);
+    if(heatTempRequest === controller) heatTempRequest = null;
+    setHeatTempLoading(false);
+  }
+}
 function renderHeatUi(){
   renderHeatBatteryTemperature();
   renderPulsePreheat();
   const timeBlock = $("heatTimeBlock");
   const toggle = $("heatToggle");
   if(timeBlock !== missingEl && toggle !== missingEl) timeBlock.hidden = !toggle.checked;
-  const actual = $("heatActual");
-  if(actual !== missingEl) actual.textContent = heatActualText();
 }
 function openHeatSheet(){
   const st = window.__state || {};
@@ -3989,7 +4471,12 @@ function openHeatSheet(){
   if($("heatCommandResult") !== missingEl) $("heatCommandResult").textContent = "";
   renderHeatUi();
   $("heatSheet").showModal();
+  refreshHeatTemperature();
 }
+if($("heatTempRefresh")) $("heatTempRefresh").onclick = ()=>refreshHeatTemperature();
+if($("heatSheet")) $("heatSheet").addEventListener("close",()=>{
+  if(heatTempRequest) heatTempRequest.abort();
+});
 if($("heatToggle")) $("heatToggle").onchange = ()=>{
   renderHeatUi();
   $("heatCommandResult").textContent = "";
@@ -4033,6 +4520,7 @@ const quickTiles = Array.from($("quickActions").querySelectorAll(".tile"),tile=>
   tile, key:tile.dataset.cmd || tile.id, label:tile.querySelector(".tile__k").textContent
 }));
 const quickDefaults = quickTiles.slice(0,4).map(({key})=>key);
+if(quickTiles.some(t=>t.key==="v12") && !quickDefaults.includes("v12")) quickDefaults.push("v12");
 const quickStorageKey = demoStoreKey("quick-actions");
 let quickExpanded = false;
 const quickKeys = quickTiles.map(({key})=>key);
@@ -4257,18 +4745,28 @@ renderQuickActions();
 updateQuickLabels();
 
 const settingsGroups = [
-  ["Подогрев батареи", [["autobook","Автоматический подогрев"],["book-time","Выезд","time"]]],
-  ["Климат", [["climate-enabled","Автоматическое включение"],["climate-temp","Температура"]]],
-  ["Режим вождения по умолчанию", [["drive-enabled","Устанавливать при старте"],["drive-mode","Режим"]]],
-  ["Режим фар при запуске", [["light-mode","Предпочитаемый режим"]]],
-  ["Прочее", [["adb-auto","Включать ADB автоматически"],["guard","Включать охрану автоматически"],["avas-auto","Выключать звук на малой скорости (AVAS)"],["camera-allowed","Доступ к камерам"]]],
-  ["Сиденья", [["seat-enabled","Автоматическое включение"],["seat-driver","Водитель"],["seat-passenger","Пассажир"]]],
-  ["Озвучка событий", [["voice-events","Озвучивать события зарядки"],["voice-charge-schedule-on","Озвучка зарядки по расписанию"],["voice-charge-schedule-start","Начало","time"],["voice-charge-schedule-end","Окончание","time"],["voice-charge-plug","Кабель подключён"],["voice-charge-start","Зарядка началась"],["voice-charge-end","Зарядка завершена"],["voice-charge-cut","Зарядка остановлена"],["voice-out","Куда озвучивать"],["voice-vol-cabin","Громкость в салоне"],["voice-vol-out","Громкость снаружи"],["voice-doors","Двери","toggle"],["voice-trunk","Багажник","toggle"],["voice-tires","Шины","toggle"]]],
+  ["Подогрев АКБ", [["autobook","Автоматическое бронирование"],["book-time","Время выезда","time"]]],
+  ["Режим движения", [["drive-enabled","Устанавливать автоматически"],["drive-mode","Режим"]]],
+  ["Автозапуск сидений", [["seat-enabled","Включать автоматически"],["seat-driver","Водитель"],["seat-passenger","Пассажир"]]],
+  ["Озвучка событий", [
+    ["voice-events","Озвучка зарядки"],
+    ["voice-charge-plug","Пистолет подключён"],["voice-charge-start","Зарядка началась"],
+    ["voice-charge-end","Зарядка завершена"],["voice-charge-cut","Зарядка прервана"],
+    ["voice-doors","Открытые двери","toggle"],["voice-trunk","Открытый багажник","toggle"],["voice-tires","Низкое давление в шинах","toggle"],
+    ["voice-out","Куда озвучивать зарядку"],["voice-vol-cabin","Громкость в салоне"],["voice-vol-out","Громкость на улице"],
+    ["voice-charge-schedule-on","Озвучка по расписанию","toggle"],
+    ["voice-charge-schedule-start","Начало","time"],["voice-charge-schedule-end","Окончание","time"]
+  ]],
+  ["Режим фар при запуске", [["light-mode","Предпочитаемый режим при включении зажигания"]]],
+  ["Прочее", [["adb-auto","Автозапуск ADB"],["guard","Автоохрана"],["avas-auto","Автоотключение AVAS"],["camera-allowed","Удалённый доступ к камерам"]]],
 ];
+const chargeScheduleToggle = "voice-charge-schedule-on";
+const chargeScheduleTimes = ["voice-charge-schedule-start","voice-charge-schedule-end"];
+const startupLightOptions = [["0","Выкл."],["1","Авто"],["2","Ближний свет"],["3","Габариты"]];
 const settingsSheet = $("settingsSheet");
 const settingsRefresh = $("settingsRefresh");
 const settingsStatus = $("settingsStatus");
-const settingsSwitches = new Set(["autobook","climate-enabled","drive-enabled","seat-enabled","ac-allowed","adb-auto","guard","avas-auto","voice-events","camera-allowed"]);
+const settingsSwitches = new Set(["autobook","climate-enabled","drive-enabled","seat-enabled","ac-allowed","adb-auto","guard","avas-auto","voice-events","camera-allowed",chargeScheduleToggle]);
 const chargeVoiceKeys = ["voice-charge-plug","voice-charge-start","voice-charge-end","voice-charge-cut"];
 const switchOptions = [["0","Выкл."],["1","Вкл."]];
 const additionalPreferenceOptions = Object.fromEntries(
@@ -4277,9 +4775,6 @@ additionalPreferenceOptions["voice-out"] = [["cabin","В салон"],["outside"
 additionalPreferenceOptions["voice-vol-cabin"] = additionalPreferenceOptions["voice-vol-out"] =
   Array.from({length:96},(_,index)=>[String(index + 5),index + 5 + " %"]);
 const preferenceOptions = {
-  "climate-enabled":[["0","Выкл."],["1","Вкл."]],
-  "climate-temp":climateTempOptions.map(value=>[value.toFixed(1),climateTempLabel(value)]),
-  "ac-allowed":[["0","Выкл."],["1","Вкл."]],
   "drive-enabled":[["0","Выкл."],["1","Вкл."]],
   "drive-mode":[["1","Стандарт"],["2","Комфорт"],["3","Спорт"],["4","Своё"],["6","iEM"]],
   "seat-enabled":[["0","Выкл."],["1","Вкл."]],
@@ -4292,7 +4787,6 @@ let settingsEditable = false;
 let settingsOpenCategory = null;
 const settingsDependencies = {
   "book-time":"autobook",
-  "climate-temp":"climate-enabled",
   "drive-mode":"drive-enabled",
   "seat-driver":"seat-enabled","seat-passenger":"seat-enabled",
   "seat-driver_heat":"seat-enabled","seat-driver_vent":"seat-enabled","seat-driver_min":"seat-enabled",
@@ -4300,7 +4794,7 @@ const settingsDependencies = {
   "voice-charge-plug":"voice-events","voice-charge-start":"voice-events",
   "voice-charge-end":"voice-events","voice-charge-cut":"voice-events",
   "voice-doors":"voice-events","voice-trunk":"voice-events","voice-tires":"voice-events",
-  "voice-charge-schedule-start":"voice-charge-schedule-on","voice-charge-schedule-end":"voice-charge-schedule-on"
+  [chargeScheduleTimes[0]]:chargeScheduleToggle,[chargeScheduleTimes[1]]:chargeScheduleToggle
 };
 try {
   const cached = JSON.parse(sessionStorage.getItem(demoStoreKey("settings-snapshot")));
@@ -4330,12 +4824,13 @@ function settingsControlValue(key){
   const hidden = row.querySelector('input[type="hidden"]');
   if(hidden) return hidden.value;
   const input = row.querySelector("input");
-  return input ? input.value : null;
+  return input ? input.value : row.dataset.reported;
 }
 function applySettingsDependencies(){
   document.querySelectorAll("#settingsGroups .settings-row").forEach(row => {
     const parent = settingsDependencies[row.dataset.setting];
     const inactive = parent ? settingsControlValue(parent) !== "1" : false;
+    row.hidden = parent === chargeScheduleToggle && inactive;
     row.classList.toggle("settings-row--inactive", inactive);
     row.querySelectorAll("input,select,button").forEach(el => {
       el.disabled = !settingsEditable || inactive;
@@ -4409,7 +4904,7 @@ function createSettingsSelect(key,label,options,current,reported,pref){
 function createSettingsSeg(key,label,options,current,reported,pref){
   const wrap = document.createElement("div");
   wrap.className = "ui-seg settings-seg";
-  wrap.style.gridTemplateColumns = "repeat(" + options.length + ",minmax(0,1fr))";
+  wrap.style.gridTemplateColumns = "repeat(" + (key === "light-mode" ? 2 : options.length) + ",minmax(0,1fr))";
   wrap.setAttribute("role","group");
   wrap.setAttribute("aria-label",label);
   const hidden = document.createElement("input");
@@ -4451,14 +4946,14 @@ function createSettingsTime(key,label,reported){
   return input;
 }
 const settingsCategoryIcons = {
-  "Подогрев батареи": '<rect x="3" y="7" width="15" height="10" rx="2"/><path d="M20 10v4"/><path d="M9 10v4M12 9v6M15 10v4"/>',
-  "Климат": '<circle cx="12" cy="12" r="3"/><path d="M12 4a4 4 0 0 1 0 8M20 12a4 4 0 0 1-8 0M12 20a4 4 0 0 1 0-8M4 12a4 4 0 0 1 8 0"/>',
-  "Режим вождения по умолчанию": '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M4 12h6M14 12h6M12 14.5V20"/>',
+  "Подогрев АКБ": '<rect x="3" y="7" width="15" height="10" rx="2"/><path d="M20 10v4"/><path d="M9 10v4M12 9v6M15 10v4"/>',
+  "Режим фар при запуске": '<path d="M12 5h2a7 7 0 0 1 0 14h-2zM3 8h5M3 12h5M3 16h5"/>',
+  "Режим движения": '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M4 12h6M14 12h6M12 14.5V20"/>',
   "Озвучка событий": '<path d="M4 10v4h3l4 4V6L7 10H4z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 7a8 8 0 0 1 0 10"/>'
 };
 const settingsCategorySvgs = {
   "Прочее": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>',
-  "Сиденья": '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="7" height="5" rx="2.5"/><path d="M8 8 V11 M5 14 Q4 10 8 11 Q11 11 13 16 L16 21 H25 Q30 21 29 25 Q29 28 25 28 H14 Q9 28 8 23 Z"/></svg>'
+  "Автозапуск сидений": '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="7" height="5" rx="2.5"/><path d="M8 8 V11 M5 14 Q4 10 8 11 Q11 11 13 16 L16 21 H25 Q30 21 29 25 Q29 28 25 28 H14 Q9 28 8 23 Z"/></svg>'
 };
 function settingsCategoryIcon(title){
   const icon = document.createElement("span");
@@ -4556,8 +5051,7 @@ function applySettingsAccordionState(container){
 function renderSettings(raw){
   const config = key=>Object.fromEntries((raw[key] || "").split(/\r?\n/)
     .filter(line=>line.includes("=")).map(line=>line.split("=",2)));
-  const climate = config("climate-conf"), drive = config("drive-conf"), seats = config("seat-comfort");
-  const temp = climate.temp ? climateTempLabel(climate.temp) : "";
+  const drive = config("drive-conf"), seats = config("seat-comfort");
   const seatSummary = side=>{
     const heat = seats[side + "_heat"], vent = seats[side + "_vent"], minutes = seats[side + "_min"];
     if(![heat,vent,minutes].every(value=>/^\d+$/.test(value))) return "";
@@ -4566,7 +5060,7 @@ function renderSettings(raw){
   };
   const percent = value=>/^\d+$/.test(value) ? value + " %" : "";
   const settings = {
-    ...raw, "climate-enabled":climate.enabled, "climate-temp":temp, "drive-enabled":drive.enabled,
+    ...raw, "drive-enabled":drive.enabled,
     "drive-mode":({"1":"Стандарт","2":"Комфорт","3":"Спорт","4":"Своё","6":"iEM"})[drive.mode],
     "seat-enabled":seats.enabled, "seat-driver":seatSummary("driver"), "seat-passenger":seatSummary("passenger"),
     "voice-out":({"cabin":"В салон","outside":"На улицу"})[raw["voice-out"]],
@@ -4575,8 +5069,7 @@ function renderSettings(raw){
   };
   const canWriteMore = Number(window.__state?.appBuild) >= 184;
   const preferences = {...raw,...seats,
-    "climate-enabled":climate.enabled, "climate-temp":climate.temp,
-    "ac-allowed":raw["ac-allowed"], "drive-enabled":drive.enabled,
+    "drive-enabled":drive.enabled,
     "drive-mode":drive.mode, "seat-enabled":seats.enabled,
     "voice-vol-cabin":raw["voice-vol-cabin"] || raw["voice-vol"],
     "voice-vol-out":raw["voice-vol-out"] || raw["voice-vol"]
@@ -4599,24 +5092,26 @@ function renderSettings(raw){
     summary.append(settingsCategoryIcon(title),categoryTitle);
     const rows = document.createElement("dl");
     rows.className = "settings-rows";
-    const seatFields = canWrite && title === "Сиденья" ? ["driver","passenger"].flatMap((side,index)=>
+    const seatFields = canWrite && title === "Автозапуск сидений" ? ["driver","passenger"].flatMap((side,index)=>
       [["heat","Подогрев"],["vent","Вентиляция"],["min","Таймер"]].map(([item,label])=>
         ["seat-" + side + "_" + item, (index === 0 ? "Водитель" : "Пассажир") + " · " + label])) : null;
     for(const [key,label,editor] of seatFields ? [fields[0],...seatFields] : fields){
       if(!canWriteMore && chargeVoiceKeys.includes(key)) continue;
       const {row,value} = createSettingRow(key,label);
       const reported = settings[key];
+      row.dataset.reported = reported ?? "";
       const seatField = seatFields && /^seat-(driver|passenger)_/.test(key);
       let enumOptions = null;
       if(canWrite){
-        enumOptions = preferenceOptions[key] || (canWriteMore && additionalPreferenceOptions[key]) || null;
+        enumOptions = key === "light-mode" && /^[0-3]$|^-1$/.test(reported)
+          ? startupLightOptions : preferenceOptions[key] || (canWriteMore && additionalPreferenceOptions[key]) || null;
         if(!enumOptions && seatField){
           const count = key.endsWith("_min") ? 61 : 4;
           enumOptions = Array.from({length:count},(_,n)=>[String(n),n === 0 ? "Выкл." : n + (key.endsWith("_min") ? " мин" : "")]);
         }
       }
       if(enumOptions){
-        const pref = Boolean(seatField || preferenceOptions[key] || (canWriteMore && additionalPreferenceOptions[key]));
+        const pref = Boolean(key === "light-mode" || seatField || preferenceOptions[key] || (canWriteMore && additionalPreferenceOptions[key]));
         const current = seatField ? preferences[key.slice(5)] : preferences[key];
         const isBinary = enumOptions.length === 2 && enumOptions.every(([option])=>option === "0" || option === "1");
         if(isBinary){
@@ -4686,7 +5181,7 @@ async function loadSettings(change){
     const confirmed = change && reported === change.value && (!change.pref || write?.detail === "Настройка записана");
     settingsStatus.textContent = change && !confirmed
       ? "ГУ не подтвердило изменение." : change ? "Сохранено."
-      : Number(window.__state?.appBuild) >= 183 ? "" : "Для редактирования климата, режима вождения и сидений нужна сборка ГУ 183.";
+      : !allowed ? settingsStatus.textContent : Number(window.__state?.appBuild) >= 183 ? "" : "Для редактирования режима движения и сидений нужна сборка ГУ 183.";
   }catch{
     if(!controller.signal.aborted){
       if(settingsSnapshot) renderSettings(settingsSnapshot.settings);
@@ -4744,8 +5239,10 @@ document.addEventListener("click", function(e){
   const dlg = document.getElementById("healthHelpDialog");
   const txt = document.getElementById("healthHelpText");
   const help = btn.getAttribute("data-help") || "";
+  const helpHtml = btn.getAttribute("data-help-html") || "";
   if(dlg && txt && typeof dlg.showModal === "function"){
-    txt.textContent = help;
+    if(helpHtml) txt.innerHTML = helpHtml;
+    else txt.textContent = help;
     if(!dlg.open){
       try { dlg.showModal(); } catch(err) { alert(help); }
     }
@@ -4766,6 +5263,23 @@ function healthHelp(text){
   const safe = text.replace(/"/g,"&quot;");
   return ' <button class="health-help" type="button" title="'+safe+'" data-help="'+safe+'" aria-label="Пояснение">?</button>';
 }
+/* Пояснение с абзацами: data-help остаётся простым текстом для title/alert,
+   data-help-html рисует абзацы с жирными названиями в том же диалоге. */
+function healthHelpHtml(html, plain){
+  const attr = (s) => String(s)
+    .replace(/&/g,"&amp;").replace(/"/g,"&quot;")
+    .replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  return ' <button class="health-help" type="button" title="Пояснение" data-help="' + attr(plain)
+    + '" data-help-html="' + attr(html) + '" aria-label="Пояснение">?</button>';
+}
+const PACK_HELP_ITEMS = [
+  ["Напряжение", "общее напряжение высоковольтной батареи. Зависит от уровня заряда и текущей нагрузки."],
+  ["Ток батареи", "показывает величину электрического тока при зарядке или разряде батареи."],
+  ["Мощность", "показывает, с какой мощностью батарея в данный момент отдаёт или принимает энергию."],
+  ["Сопротивление изоляции", "характеризует качество электрической изоляции высоковольтной системы от кузова автомобиля. Чем выше сопротивление, тем лучше. Устойчивое снижение показателя может свидетельствовать о проблемах с изоляцией."]
+];
+const PACK_HELP_HTML = PACK_HELP_ITEMS.map(([name, text]) => '<p><b>' + name + '</b> — ' + text + '</p>').join("");
+const PACK_HELP_TEXT = PACK_HELP_ITEMS.map(([name, text]) => name + ' — ' + text).join("\n\n");
 function healthStatusSoh(v){
   if(v==null) return "";
   if(v>=95) return healthBadge("Отличная");
@@ -4780,6 +5294,26 @@ function healthSigned(v){
   if(n > 0) return "+" + n;
   if(n < 0) return "\u2212" + Math.abs(n);
   return "0";
+}
+/* ВВБ: прямое напряжение стороны батареи, иначе кадр 190 (CAN, 0.1 В). */
+function healthPackVoltage(info){
+  if(!info) return null;
+  const v = info.packVoltage != null ? info.packVoltage : info.packVoltageCan;
+  return (v == null || v === "" || isNaN(v)) ? null : Number(v);
+}
+/* ВВБ: ток стороны батареи, (raw − 8000) / 10 А; знак сохраняем. */
+function healthPackCurrent(info){
+  if(!info) return null;
+  const a = info.packCurrent;
+  return (a == null || a === "" || isNaN(a)) ? null : Number(a);
+}
+/* ВВБ: мощность из BMS; если её нет — считаем В × А / 1000. */
+function healthPackPower(info, volts, amps){
+  const v = volts == null ? healthPackVoltage(info) : volts;
+  const a = amps == null ? healthPackCurrent(info) : amps;
+  if(info && info.packPowerKw != null && info.packPowerKw !== "" && !isNaN(info.packPowerKw)) return Number(info.packPowerKw);
+  if(v == null || a == null) return null;
+  return v * a / 1000;
 }
 function renderHealth(info){
   const box = $("healthCards");
@@ -4845,6 +5379,35 @@ function renderHealth(info){
       html += '<div><span>Датчик ' + (i+1) + '</span><b>' + healthSigned(v) + ' \u00b0C</b></div>';
     });
     html += '</div>';
+  }
+  html += '</div>';
+
+  // --- Электрические параметры: напряжение, ток, мощность, изоляция ---
+  // Блок содержит только показатели, которых нет в карточках SOH, баланса
+  // ячеек и температуры, поэтому существующие карточки не дублируются.
+  // Источники (только чтение, HealthInfo.java):
+  //   packVoltage    — HandleRmuSignal TM1_BattSide_DCUUAct, 0.1 В;
+  //   packVoltageCan — CAN 190, 13 бит / 10, 0.1 В (запасной);
+  //   packCurrent    — TM1_BattSide_DCUIAct, (raw − 8000) / 10 А;
+  //   packPowerKw    — В × А / 1000, считает ГУ;
+  //   insulationMOhm — BMS_InsulationRGb, кОм / 1000.
+  const packV = healthPackVoltage(info);
+  const packA = healthPackCurrent(info);
+  const packKw = healthPackPower(info, packV, packA);
+  const insulation = (info.insulationMOhm == null || info.insulationMOhm === "" || isNaN(info.insulationMOhm))
+    ? null : Number(info.insulationMOhm);
+  const hasPack = [packV, packA, packKw, insulation].some(v => v != null);
+  html += '<div class="health-card"><div class="health-card__head"><b>Электрические параметры</b>'
+        + healthHelpHtml(PACK_HELP_HTML, PACK_HELP_TEXT) + '</div>';
+  if(hasPack){
+    html += '<div class="health-grid health-grid--pack">';
+    html += '<div><span>Напряжение</span><b>' + (packV != null ? fmtNum(packV, 1) + " В" : "нет данных") + '</b></div>';
+    html += '<div><span>Ток батареи</span><b>' + (packA != null ? fmtNum(packA, 1) + " А" : "нет данных") + '</b></div>';
+    html += '<div><span>Мощность</span><b>' + (packKw != null ? fmtNum(packKw, 1) + " кВт" : "нет данных") + '</b></div>';
+    html += '<div><span>Сопротивление изоляции</span><b>' + (insulation != null ? fmtNum(insulation, 1) + " МОм" : "нет данных") + '</b></div>';
+    html += '</div>';
+  } else {
+    html += '<div class="health-note">Машина не отдала параметры тяговой батареи.</div>';
   }
   html += '</div>';
 
@@ -5357,6 +5920,10 @@ document.querySelectorAll("[data-cmd]").forEach(b=>{
       const position = window.__state?.trunk;
       const open = currentToggleState(position === 0 ? false : position === 1 ? true : null);
       if(open === null) return;
+      if(!open && window.__state?.ignition_on === false){
+        alert("Зажигание выключено — багажник не откроется. Включите зажигание.");
+        return;
+      }
       if(!open && !confirm("Открыть багажник?")) return;
       return send(open ? "trunk close" : "trunk");
     }
@@ -5401,6 +5968,15 @@ document.querySelectorAll("[data-cmd]").forEach(b=>{
     }
     if(c === "preheat"){
       openHeatSheet();
+      return;
+    }
+    if(c === "v12"){
+      $("v12CommandResult").textContent = "";
+      $("v12Sheet").showModal();
+      requestAnimationFrame(()=>{
+        renderV12();
+        renderV12Duration();
+      });
       return;
     }
     if(c === "sentry"){
@@ -5510,7 +6086,33 @@ try {
 } catch {}
 if(cameraLink) history.replaceState(null, "", location.pathname + location.search);
 const cameraHeaders = {"X-Token": TOKEN};
-let cameraView = "overview", cameraRun = null, cameraBitmap = null, cameraMode = "stream";
+let cameraView = "overview", cameraRun = null, cameraBitmap = null;
+let cameraQuality = 1;
+try{
+  const savedQuality = Number(localStorage.getItem(demoStoreKey("camera-quality")));
+  if(savedQuality === 0 || savedQuality === 1 || savedQuality === 2) cameraQuality = savedQuality;
+}catch(e){}
+const CAMERA_QUALITY_NAMES = ["низкое", "среднее", "высокое"];
+function renderCameraQuality(){
+  document.querySelectorAll("[data-camera-quality]").forEach(btn=>{
+    const on = Number(btn.dataset.cameraQuality) === cameraQuality;
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+function setCameraQuality(next){
+  cameraQuality = Math.max(0, Math.min(2, next));
+  try{ localStorage.setItem(demoStoreKey("camera-quality"), String(cameraQuality)); }catch(e){}
+  renderCameraQuality();
+  if(cameraRun){
+    stopCamera("Меняем качество…", false);
+    startCamera();
+  }
+}
+renderCameraQuality();
+document.querySelectorAll("[data-camera-quality]").forEach(btn=>{
+  btn.addEventListener("click", ()=>setCameraQuality(Number(btn.dataset.cameraQuality)));
+});
+
 const cameraQuadrants = {front:[0,0],rear:[1,0],left:[0,1],right:[1,1]};
 const cameraPicture = $("cameraPicture");
 const cameraFrame = $("cameraFrame");
@@ -5817,44 +6419,36 @@ async function cameraLoop(signal){
   if(signal.aborted) return;
   const opts = { credentials:"same-origin", cache:"no-store", headers:cameraHeaders, signal };
   const sleep = ms => new Promise(resolve=>setTimeout(resolve,ms));
-  if(new URLSearchParams(location.search).get("streamTest") === "1") return testCameraStream(signal, opts, sleep);
-  return liveCameraLoop(signal);
-  let leaseAt = 0;
-  let shown = 0, startedAt = Date.now(), lastFrameAt = startedAt;
+  let leaseAt = 0, lastSeq = -1, shown = 0, startedAt = Date.now(), lastFrameAt = startedAt;
   let retryMs = 1000;
   while(!signal.aborted && !document.hidden && !demo){
     try {
       if(!leaseAt || Date.now() - leaseAt > 60000){
-        const start = await fetch("/api/camera/stream/start?view=overview", {...opts,method:"POST"});
+        const start = await fetch("/api/camera/stream/start?view=overview&quality=" + cameraQuality, {...opts,method:"POST"});
         if([401,403].includes(start.status)) throw new Error("Доступ к камерам недоступен");
-        if(!start.ok) throw new Error("Не удалось разбудить камеры");
+        if(!start.ok) throw new Error("Не удалось запустить видеопоток");
         leaseAt = Date.now();
       }
-      const request = await fetch("/api/camera/request?view=overview", {...opts,method:"POST"});
-      if([401,403].includes(request.status)) throw new Error("Доступ к камерам недоступен");
-      if(!request.ok) throw new Error("Камера не выдала тикет");
-      const ticket = await request.json();
-      if(!ticket || !ticket.id) throw new Error("Камера не выдала тикет");
-      let jpeg = null;
-      const deadline = Date.now() + 2500;
-      while(!signal.aborted && Date.now() < deadline){
-        const response = await fetch("/api/camera/frame?id=" + encodeURIComponent(ticket.id), opts);
-        if(response.status === 200){ jpeg = await response.blob(); break; }
-        if(response.status === 404 || response.status === 409) break;
-        await sleep(160);
+      const response = await fetch("/api/camera/stream/frame", opts);
+      if([401,403].includes(response.status)) throw new Error("Доступ к камерам недоступен");
+      if(!response.ok) throw new Error("Связь с видеопотоком прервана");
+      if(response.status === 200){
+        const seq = Number(response.headers.get("x-frame-seq") || 0);
+        if(seq !== lastSeq){
+          lastSeq = seq;
+          const bitmap = await createImageBitmap(await response.blob());
+          if(signal.aborted){ bitmap.close(); return; }
+          cameraBitmap?.close();
+          cameraBitmap = bitmap;
+          drawCameraFrame();
+          lastFrameAt = Date.now();
+          shown++;
+          const fps = (shown / Math.max(1,(lastFrameAt-startedAt)/1000)).toFixed(1);
+          $("cameraStatus").textContent = "Поток · " + fps + " кадра/с";
+        }
       }
-      if(jpeg){
-        const bitmap = await createImageBitmap(jpeg);
-        if(signal.aborted){ bitmap.close(); return; }
-        cameraBitmap?.close();
-        cameraBitmap = bitmap;
-        drawCameraFrame();
-        lastFrameAt = Date.now();
-        shown++;
-        const fps = (shown / Math.max(1,(lastFrameAt-startedAt)/1000)).toFixed(1);
-        $("cameraStatus").textContent = "Снимки · " + fps + "/с";
-      } else if(Date.now() - lastFrameAt > 6000){
-        $("cameraStatus").textContent = shown ? "Камера не отвечает. Показан последний кадр."
+      if(Date.now() - lastFrameAt > 6000){
+        $("cameraStatus").textContent = shown ? "Поток прервался. Показан последний кадр."
           : "Подключаем камеры к машине…";
       }
       retryMs = 1000;
@@ -7591,6 +8185,7 @@ const BH_METRICS = {
   soh: { label: "SOH", unit: "%", dec: 1, get: (r) => r.soh },
   remainingKwh: { label: "Ёмкость", unit: "кВт·ч", dec: 1, get: (r) => bhCapacity(r) },
   cellDeltaMv: { label: "Разбаланс", unit: "мВ", dec: 0, get: (r) => r.cellDeltaMv },
+  insulationMOhm: { label: "Изоляция", unit: "МОм", dec: 1, get: (r) => r.insulationMOhm },
 };
 const BH_PERIODS = [["month", "1 мес.", 31], ["3m", "3 мес.", 92], ["6m", "6 мес.", 183], ["year", "Год", 366], ["all", "Всё", 0]];
 const bh = {
@@ -7653,6 +8248,8 @@ function bhComputeSnapshot(info, state){
     tempAvg: info.tempAvg != null ? info.tempAvg : null,
     temps: Array.isArray(info.temps) ? info.temps.slice(0, 64) : null,
     currentA: info.packCurrent != null ? info.packCurrent : null,
+    // BMS_InsulationRGb уже пересчитан в HealthInfo: кОм / 1000 → МОм.
+    insulationMOhm: info.insulationMOhm != null ? info.insulationMOhm : null,
     charging: st.charging === true || st.plugged === true ? true : (st.charging === false || st.plugged === false ? false : null),
     frameTime: info.frameTime || null,
   };
@@ -7791,7 +8388,14 @@ function bhChartCard(){
   if(bh.metric === "soh"){
     html += '<label class="ui-switch bh-scale"><input type="checkbox" id="bhFullScale"' + (bh.fullScale ? " checked" : "") + '><i></i><span>Полный масштаб 0–100 %</span></label>';
   }
-  if(pts.length < 2){
+  // Старые записи не содержат новых полей. Не строим график, пока в выбранном
+  // периоде нет ни одного значения: иначе оси получают NaN.
+  const hasValues = pts.some(r => metric.get(r) != null);
+  if(!hasValues){
+    html += '<div class="health-note">' + (bh.records.length
+      ? "В истории пока нет значений этого показателя. Они появятся после следующего измерения."
+      : "История пуста. Записи создаются автоматически при получении данных батареи, не чаще одного раза в " + bh.settings.intervalDays + " дн.") + '</div>';
+  } else if(pts.length < 2){
     html += '<div class="health-note">' + (bh.records.length
       ? "Пока только одна запись. График появится после следующего измерения (не раньше чем через " + bh.settings.intervalDays + " дн.)."
       : "История пуста. Записи создаются автоматически при получении данных батареи, не чаще одного раза в " + bh.settings.intervalDays + " дн.") + '</div>';
@@ -7892,6 +8496,7 @@ function bhDetails(r){
     ["Средняя температура", r.tempAvg != null ? fmtNum(r.tempAvg, 1) + " °C" : null],
     ["Датчики температуры", Array.isArray(r.temps) && r.temps.length ? r.temps.map(t => fmtNum(t, 0) + "°").join(" · ") : null],
     ["Ток батареи", r.currentA != null ? fmtNum(r.currentA, 1) + " А" : null],
+    ["Сопротивление изоляции", r.insulationMOhm != null ? fmtNum(r.insulationMOhm, 1) + " МОм" : null],
     ["Зарядка", r.charging === true ? "идёт" : r.charging === false ? "нет" : null],
     ["Кадр BMS", r.frameTime || null],
   ].filter(it => it[1] != null);
@@ -7943,6 +8548,7 @@ function bhExportCsv(){
     ["Средняя температура, °C", r => num(r.tempAvg, 1)],
     ["Датчики температуры", r => Array.isArray(r.temps) ? r.temps.join("; ") : ""],
     ["Ток, А", r => num(r.currentA, 1)],
+    ["Сопротивление изоляции, МОм", r => num(r.insulationMOhm, 1)],
     ["Зарядка", r => r.charging === true ? "идёт" : r.charging === false ? "нет" : ""],
   ];
   const esc = (v) => { const s = String(v == null ? "" : v); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
@@ -7984,6 +8590,7 @@ function bhDemoHistory(){
     const tMax = Math.round(tAvg + 1 + rnd() * 2);
     const delta = Math.round(2 + rnd() * 9 + (i > 30 ? 2 : 0));
     const avgMv = Math.round(3300 + soc * 4);
+    const insulation = Math.round((30 + season * 1.2 + (rnd() - 0.5) * 1.6) * 10) / 10;
     records.push({
       id: "demo-" + i,
       carId: "demo", ownerId: "demo",
@@ -7997,6 +8604,7 @@ function bhDemoHistory(){
       cellDeltaMv: delta, tempMin: tMin, tempMax: tMax, tempAvg: tAvg,
       temps: [tMin, Math.round(tAvg), tMax],
       currentA: charging ? 12 + Math.round(rnd() * 30) : Math.round((rnd() - 0.5) * 4),
+      insulationMOhm: insulation,
       charging: charging, frameTime: new Date(at * 1000).toISOString().slice(0, 19).replace("T", " "),
     });
   }
@@ -8023,6 +8631,7 @@ function bhDemoHistory(){
     last.cellMinMv = health.cellMinMv; last.cellMaxMv = health.cellMaxMv; last.cellAvgMv = health.cellAvgMv;
     last.cellMinIdx = health.cellMinIdx; last.cellMaxIdx = health.cellMaxIdx; last.cellDeltaMv = health.cellDeltaMv;
     last.currentA = health.packCurrent; last.charging = health.charging != null ? health.charging : false;
+    last.insulationMOhm = health.insulationMOhm;
     last.frameTime = health.frameTime;
   }
   window.__bhDemo = { records, settings: { auto: true, intervalDays: 7 }, lastAt: records[records.length - 1].at,
