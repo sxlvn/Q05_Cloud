@@ -8,6 +8,9 @@ Android-часть опубликована в [`android/`](../android/README.md
 - архитектура, логика и результаты исследований;
 - таблица команд и ID свойств — [COMMANDS.md](COMMANDS.md);
 - механизмы удержания ГУ и пробуждения — [WAKE.md](WAKE.md);
+- сборка и инструменты — [ANDROID-BUILD.md](ANDROID-BUILD.md);
+- что не входит в снимок — [android/MISSING.md](../android/MISSING.md);
+- OTA-манифест — [OTA.md](OTA.md);
 - список отсутствующих функций;
 - экспериментальный OTA-код и публичный ключ без приватной части.
 

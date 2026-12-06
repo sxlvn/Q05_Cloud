@@ -143,15 +143,20 @@ Q05 Cloud проверялся на одном Changan Qiyuan Q05 с голов�
 | Документ | Что внутри |
 |---|---|
 | [docs/FUNCTIONS.md](docs/FUNCTIONS.md) | Матрица реализованных функций и зависимостей |
+| [docs/API.md](docs/API.md) | HTTP API, роли, запросы, ответы и лимиты |
 | [docs/COMMANDS.md](docs/COMMANDS.md) | Команды автомобиля, обработчики и ID свойств |
 | [docs/WAKE.md](docs/WAKE.md) | Удержание ГУ, пробуждение MCU и RTC-будильники |
 | [docs/BACKEND.md](docs/BACKEND.md) | Устройство серверной части, профили, Durable Objects, безопасность |
+| [docs/DATA.md](docs/DATA.md) | Модель хранения Durable Objects и резервное копирование |
+| [docs/OTA.md](docs/OTA.md) | Манифест OTA, подпись и проверки |
+| [docs/ANDROID-BUILD.md](docs/ANDROID-BUILD.md) | Сборка Android-клиента и инструменты |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Структура кода, локальный запуск, тесты и проверки |
 | [docs/STAND.md](docs/STAND.md) | Локальный стенд и API |
 | [docs/ANDROID.md](docs/ANDROID.md) | Границы Android-части и риски |
 | [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) | Полная галерея интерфейса |
 | [docs/VOICE_PACK.md](docs/VOICE_PACK.md) | Формат и сборка собственного голосового пакета |
 | [android/README.md](android/README.md) | Android-исходники и их происхождение |
+| [android/MISSING.md](android/MISSING.md) | Что намеренно не входит в Android-снимок |
 | [NOTICE.md](NOTICE.md) | Сторонние материалы и лицензии |
 
 ## Ограничения

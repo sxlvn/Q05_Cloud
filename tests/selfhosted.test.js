@@ -6,6 +6,7 @@ import worker, { Q05, Q05Cert } from "../server/worker.js";
 
 const indexHtml = await readFile(new URL("../server/web/index.html", import.meta.url), "utf8");
 const statusHtml = await readFile(new URL("../server/web/status.html", import.meta.url), "utf8");
+const otaManifest = await readFile(new URL("../server/web/ota/manifest.txt", import.meta.url), "utf8");
 
 function storageFor(map) {
   const api = {
@@ -386,6 +387,33 @@ test("Idempotency-Key не создаёт повторную команду", as
   assert.equal(secondBody.queued.id, firstItem.id);
   const state = await instance.send("/api/state", { headers: admin });
   assert.equal((await state.json()).queue.length, 1);
+});
+
+test("OTA: манифест отдаётся только устройству", async () => {
+  const origin = "https://q05-ota-manifest.example.test";
+  const assets = {
+    async fetch(request) {
+      const path = new URL(request.url).pathname;
+      if (path === "/ota/manifest.txt") {
+        return new Response(otaManifest, { headers: { "content-type": "text/plain; charset=utf-8" } });
+      }
+      return new Response("not found", { status: 404 });
+    },
+  };
+  const instance = installation(origin, { ASSETS: assets });
+  const denied = await instance.send("/api/ota/manifest");
+  assert.equal(denied.status, 401);
+
+  const device = { "X-Token": instance.env.Q05_DEVICE_TOKEN };
+  const manifest = await instance.send("/api/ota/manifest", { headers: device });
+  assert.equal(manifest.status, 200);
+  assert.equal(await manifest.text(), otaManifest);
+
+  const noAssets = installation(origin, { ASSETS: undefined });
+  const missing = await noAssets.send("/api/ota/manifest", {
+    headers: { "X-Token": noAssets.env.Q05_DEVICE_TOKEN },
+  });
+  assert.equal(missing.status, 404);
 });
 
 test("OTA: версия отдаёт подтверждённый SHA-256 только при корректном значении", async () => {
