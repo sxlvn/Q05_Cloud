@@ -144,6 +144,7 @@ Q05 Cloud проверялся на одном Changan Qiyuan Q05 с голов�
 |---|---|
 | [docs/FUNCTIONS.md](docs/FUNCTIONS.md) | Матрица реализованных функций и зависимостей |
 | [docs/COMMANDS.md](docs/COMMANDS.md) | Команды автомобиля, обработчики и ID свойств |
+| [docs/WAKE.md](docs/WAKE.md) | Удержание ГУ, пробуждение MCU и RTC-будильники |
 | [docs/BACKEND.md](docs/BACKEND.md) | Устройство серверной части, профили, Durable Objects, безопасность |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Структура кода, локальный запуск, тесты и проверки |
 | [docs/STAND.md](docs/STAND.md) | Локальный стенд и API |
