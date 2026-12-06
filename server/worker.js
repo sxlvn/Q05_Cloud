@@ -567,7 +567,7 @@ export default {
     const browser = passwordBrowser || (pairingEnabled && pairCookie && (await pairingRequest(env, "session", {
       digest: await pairingDigest(pairCookie[1]),
     })).ok);
-    const deviceRoute = ["/api/poll", "/api/status", "/api/version", "/api/camera/device/key", "/warmcfg.apk"].includes(path);
+    const deviceRoute = ["/api/poll", "/api/status", "/api/version", "/api/ota/manifest", "/api/camera/device/key", "/warmcfg.apk"].includes(path);
     const cameraDeviceRoute = (path.startsWith("/api/camera/device/") && path !== "/api/camera/device/key")
       || path === "/api/wake/ws";
     const device = deviceRoute && typeof env.Q05_DEVICE_TOKEN === "string" && env.Q05_DEVICE_TOKEN.length >= 32
@@ -594,6 +594,12 @@ export default {
       request = new Request(request, { headers });
     }
     if (path === "/cron" || path.startsWith("/internal/")) return new Response(null, { status: 404 });
+    if (path === "/api/ota/manifest") {
+      if (!device) return new Response(null, { status: 403 });
+      if (!env.ASSETS) return new Response("manifest asset missing", { status: 404 });
+      const assetUrl = new URL("/ota/manifest.txt", url);
+      return env.ASSETS.fetch(new Request(assetUrl, { method: request.method, headers: request.headers }));
+    }
     if (path === "/warmcfg.apk" && !otaSha(env)) {
       return new Response("OTA не настроена", { status: 404, headers: { "cache-control": "no-store" } });
     }
