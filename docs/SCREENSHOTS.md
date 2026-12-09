@@ -80,7 +80,7 @@
 
 ## Снимки с ГУ
 
-Снимки действующего приложения Q05 Cloud 427 на Changan Qiyuan Q05, PNG 1920 × 1080.
+Снимки действующего приложения Q05 Cloud на Changan Qiyuan Q05 из разных локальных сборок, PNG 1920 × 1080.
 
 ![Главный экран Q05 Cloud на головном устройстве](../assets/screenshots/head-unit/01-home.png)
 
@@ -97,3 +97,7 @@
 ![Раздел «Прочее» на головном устройстве](../assets/screenshots/head-unit/07-other.png)
 
 ![Журнал событий на головном устройстве](../assets/screenshots/head-unit/08-event-log.png)
+
+![Информационный виджет Q05 Cloud на домашнем экране](../assets/screenshots/head-unit/09-widget.png)
+
+![Виджет на домашнем экране ГУ целиком](../assets/screenshots/head-unit/10-widget-home.png)
