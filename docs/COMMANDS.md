@@ -145,6 +145,7 @@ pulse_preheat start
 | Команда | Аргументы | Обработчик | Что делает |
 |---|---|---|---|
 | `battery_preheat` | `state`, `init`, `on`, `off`, `on HH:MM`, `off HH:MM` | `BatteryPreheat` | Штатный подогрев АКБ по расписанию |
+| `support12v`, `12v` | `on <5..30>`, `start <5..30>`, `off`, `state`, `<5..30>` | `Support12v.request` | Подзарядка АКБ 12 В; нужны P, SOC ≥ 20% и совместимая прошивка |
 | `battery_preheat_schedule` | `[HH:MM]` | `BatteryPreheat.schedule` | Расписание подогрева |
 | `pulse_preheat` | `start`, `stop` | `PulsePreheat.request` | Импульсный подогрев; только `SWC.5446.RC281MCA203` |
 | `chargelimit`, `set_charge_limit` | `50..100` | `Poly.setChargeLimit` | Лимит заряда |
@@ -153,6 +154,8 @@ pulse_preheat start
 | `gps` | — | `Gps.requestFix` | Координаты |
 
 `pulse_preheat start` дополнительно проверяет: режим P, скорость 0, стояночный тормоз, отсутствие зарядки, SOC 20–100. Команда отправляет `vc_alias_pls_heat_set` через `polymeric_service` (ability `1101`, method `1004`) и ждёт подтверждения `vc_alias_bat_heat_sts_fb` до 5 секунд.
+
+`support12v` пишет минуты в `V12_TARGET` (`0x314003F5`, area `4`), ставит локальный таймер и по истечении снимает `0` и пробуждающие сигналы. В отчёт добавляется объект `v12` с напряжением, историей `s24`/`s7` и таймером. Подробнее — [12V.md](12V.md).
 
 ## Что разрешено из браузера
 
