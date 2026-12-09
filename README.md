@@ -159,6 +159,7 @@ Q05 Cloud проверялся на одном Changan Qiyuan Q05 с голов�
 | [docs/COMMANDS.md](docs/COMMANDS.md) | Команды автомобиля, обработчики и ID свойств |
 | [docs/CLIMATE.md](docs/CLIMATE.md) | Климат, сессия прогрева и исправление «печки» в 507 |
 | [docs/12V.md](docs/12V.md) | АКБ 12 В: напряжение, история и подзарядка |
+| [docs/CAMERAS.md](docs/CAMERAS.md) | Снимок, поток, качество и пробуждение камер |
 | [docs/WIDGET.md](docs/WIDGET.md) | Информационный overlay-виджет ГУ |
 | [docs/WAKE.md](docs/WAKE.md) | Удержание ГУ, пробуждение MCU и RTC-будильники |
 | [docs/BACKEND.md](docs/BACKEND.md) | Устройство серверной части, профили, Durable Objects, безопасность |
