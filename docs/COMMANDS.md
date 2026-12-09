@@ -115,11 +115,13 @@ pulse_preheat start
 
 ## Климат
 
+В сборке 507 запуск климата вынесен в `ClimateSession`; публичный Android-снимок 430 содержит более старую реализацию. Подробно — [CLIMATE.md](CLIMATE.md).
+
 | Команда | Аргументы | Обработчик | Что делает |
 |---|---|---|---|
-| `climate` | `on [temp]`, `off`, `temp <C>`, `fan <1..8>`, `airflow <1..7>`, `recirc on\|off`, `ac\|auto\|defrost\|rearheat on\|off` | `Climate` / `Body` | Основная команда климата |
-| `climate` без аргументов | — | `Climate.isOn` | Вернуть состояние и температуру |
-| `climate_power`, `hvac_power` | `on`, `off` | `Climate.start` / `stop` | Включение/остановка |
+| `climate` | `on <temp> [minutes]`, `off`, `temp <C>`, `fan <1..8>`, `airflow <1..7>`, `recirc on\|off`, `ac\|auto\|defrost\|rearheat on\|off` | `ClimateSession` / `Climate` / `Body` | Основная команда климата; длительность 5–180 минут, по умолчанию 20 |
+| `climate` без аргументов | — | `Climate.isOn` | Вернуть состояние, температуру и сессию |
+| `climate_power`, `hvac_power` | `on`, `off` | `ClimateSession.start` / `cancel` | Включение/остановка через сессию |
 | `climate_temp`, `climate_set_temp`, `hvac_temp` | `<C>` | `Climate.applyTempAsync` | Температура; требует включённого климата |
 | `climate_ac`, `hvac_ac` | `off` | `Body.setClimateMode("ac")` | Кондиционер |
 | `climate_auto`, `hvac_auto` | `off` | `Body.setClimateMode("auto")` | Авторежим |
@@ -135,6 +137,8 @@ pulse_preheat start
 | `book` | `time HH:MM`, `cancel`, `get` | `Booker` | Бронь/расписание |
 
 Климатические ID: `HVAC_POWER`, `HVAC_AC`, `HVAC_AUTO`, `HVAC_AIRFLOW`, `HVAC_RECIRC`, `HVAC_FAN`, `HVAC_TEMP`, `HVAC_AREA`, плюс `DEFROST_VIRT`, `DEFROST_PROP`, `COMF_*`.
+
+Браузерный whitelist разрешает `climate on <temp>` без длительности; `climate on <temp> <minutes>` доступен администратору/внутреннему каналу. В отчёт 507 добавлено поле `climateSession`.
 
 ## Батарея и заряд
 
