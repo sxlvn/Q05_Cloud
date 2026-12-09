@@ -121,6 +121,8 @@
 
 ## История и диагностика
 
+Подробное описание полей АКБ и поездок — [HEALTH-TRIPS.md](HEALTH-TRIPS.md).
+
 | Маршрут | Роль | Ответ |
 |---|---|---|
 | `GET /api/health/history` | браузер/админ | `{records, settings, lastAt, nextAt, serverNow, carId, ownerId}` |
