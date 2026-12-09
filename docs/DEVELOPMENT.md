@@ -7,7 +7,7 @@
 ```text
 .
 ├─ server/
-│  ├─ worker.js              Cloudflare Worker: роли, маршруты, Durable Objects
+│  ├─ worker.js              Worker (workerd/Cloudflare): роли, маршруты, Durable Objects
 │  ├─ web/                   PWA: index.html, status.html, service worker, демо
 │  ├─ wrangler.toml          локальный профиль
 │  ├─ .dev.vars.example      шаблон локальных секретов
@@ -42,6 +42,17 @@ pnpm exec wrangler dev --config server/wrangler.toml --local --ip 127.0.0.1 --po
 
 Локальный стенд использует loopback HTTP и собственные случайные секреты. Не коммитьте `server/.dev.vars` и локальное состояние `.wrangler`.
 
+## Self-hosted runtime
+
+Production работает не на Cloudflare, а на self-hosted `workerd` + Caddy + SQLite. Код тот же, но операционная обвязка отличается:
+
+- Caddy завершает HTTPS и проксирует запросы в `workerd`;
+- Worker видит внутренний `http`, поэтому login/QR требуют корректного `publicOrigin` (`X-Forwarded-Proto`);
+- assets/cron в `workerd` запускаются с experimental-флагами;
+- SQLite Durable Objects лежат на диске; backup — локальный архив, без репликации.
+
+Конфигурация production, сертификаты и reverse-proxy патч в публичный репозиторий не входят. Подробнее — [SELFHOSTED.md](SELFHOSTED.md).
+
 ## Тесты и проверки
 
 ```powershell
@@ -62,12 +73,13 @@ node scripts/check-local.mjs
 `templates/remote-conf.example`:
 
 ```text
-cloud=https://<worker>.workers.dev
+cloud=https://<host>
 cloudtoken=<Q05_DEVICE_TOKEN>
+camerakey=<CAMERA_DEVICE_KEY>
 tts=android
 ```
 
-`tts=online` включается только при явном согласии на внешний синтез речи.
+`cloud` — адрес self-hosted Worker (например, `https://q05.demetra.ru:5443`); для Cloudflare-демо это был бы `https://<worker>.workers.dev`. `tts=online` включается только при явном согласии на внешний синтез речи.
 
 ## Лицензия
 

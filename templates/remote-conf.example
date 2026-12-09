@@ -2,7 +2,7 @@
 # Скопируйте в /data/local/tmp/remote-conf и заполните своими значениями.
 
 # Адрес собственного Worker (обязательно https)
-cloud=https://<ваш-worker>.workers.dev
+cloud=https://<host>
 
 # Токен устройства из server/.env.selfhosted-secrets.json (Q05_DEVICE_TOKEN)
 cloudtoken=<Q05_DEVICE_TOKEN>

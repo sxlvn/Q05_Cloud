@@ -1,10 +1,10 @@
 # API Q05 Cloud
 
-Контракт HTTP API между PWA, головным устройством и Cloudflare Worker. Источник истины — [`server/worker.js`](../server/worker.js), тесты — [`tests/`](../tests). Это техническая документация исследовательского снимка, а не описание поддерживаемого сервиса.
+Контракт HTTP API между PWA, головным устройством и Worker. Источник истины — [`server/worker.js`](../server/worker.js), тесты — [`tests/`](../tests). Код совместим с Cloudflare Workers и `workerd`; текущий production работает на self-hosted `workerd` + Caddy. Это техническая документация исследовательского снимка, а не описание поддерживаемого сервиса.
 
 ## Базовые правила
 
-- База: `https://<worker-origin>`; все пути ниже относительны.
+- База: `https://<host>`; текущий production — `https://q05.demetra.ru:5443`, демо — `https://cloud.q05.workers.dev`. Все пути ниже относительны.
 - Формат: JSON UTF-8, если не указано иное.
 - Ответы API отдаются с `cache-control: no-store`.
 - Один Worker обслуживает один автомобиль.

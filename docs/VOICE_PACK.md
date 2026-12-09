@@ -192,7 +192,7 @@ su -c 'mkdir -p /data/local/tmp/tts && cp /sdcard/Download/tts/*.wav /data/local
 Пример `remote-conf`:
 
 ```text
-cloud=https://<ваш-worker>.workers.dev
+cloud=https://<host>
 cloudtoken=<Q05_DEVICE_TOKEN>
 tts=android
 ```

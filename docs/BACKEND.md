@@ -2,9 +2,31 @@
 
 Справочник по устройству Q05 Cloud для изучения исходного кода. Это не руководство по развёртыванию и не предложение установки: проект не сопровождается, а готовый APK не публикуется.
 
-Серверная часть — Cloudflare Worker, который отдаёт PWA, принимает отчёты головного устройства, хранит состояние и очередь команд. Один экземпляр Worker обслуживает один автомобиль.
+Серверная часть — Worker, который отдаёт PWA, принимает отчёты головного устройства, хранит состояние и очередь команд. Один экземпляр Worker обслуживает один автомобиль.
 
-HTTP-контракт — [API.md](API.md), модель хранения — [DATA.md](DATA.md), OTA — [OTA.md](OTA.md).
+Код совместим с Cloudflare Workers и с `workerd`: используется только стандартный Workers API. Текущий production работает на self-hosted `workerd` + Caddy + SQLite; Cloudflare Workers остаётся совместимой средой и площадкой демо.
+
+HTTP-контракт — [API.md](API.md), модель хранения — [DATA.md](DATA.md), OTA — [OTA.md](OTA.md), переезд и ограничения — [SELFHOSTED.md](SELFHOSTED.md).
+
+## Текущий runtime
+
+```text
+PWA / Android
+     │ HTTPS
+     ▼
+   Caddy  ── TLS, Let's Encrypt, reverse proxy
+     │ HTTP
+     ▼
+   workerd ── Worker, assets, cron
+     │
+     ▼
+ Durable Objects + SQLite на диске
+```
+
+- `workerd` выполняет тот же `server/worker.js`; Durable Objects и SQLite создаются локально.
+- `server/wrangler.toml` описывает локальный профиль; production-конфигурация `workerd`/Caddy в публичный репозиторий не входит.
+- За reverse proxy Worker видит внутренний `http`, поэтому для login/QR нужен корректный публичный origin (`X-Forwarded-Proto`/`publicOrigin` в операционной сборке).
+- Assets и cron в `workerd` запускаются с experimental-флагами; на Cloudflare они нативны. Это ограничение runtime, а не кода.
 
 ## Профили
 
@@ -20,6 +42,8 @@ HTTP-контракт — [API.md](API.md), модель хранения — [D
 | Компонент | Роль |
 |---|---|
 | `server/worker.js` | Маршрутизация, проверка Origin, роли, cookie сессии, API, проксирование в Durable Objects |
+| `workerd` | Runtime Worker в self-hosted production; Durable Objects + SQLite на диске |
+| `Caddy` | HTTPS, Let's Encrypt и reverse proxy к `workerd` |
 | `server/web/` | PWA: интерфейс, демо, service worker, статика |
 | `Q05` | Состояние автомобиля, очередь команд, расписание, история батареи |
 | `Q05CAM` | Камеры, аренда кадра, канал пробуждения |

@@ -128,7 +128,7 @@ pnpm test
 ### Ручная проверка маршрута
 
 ```powershell
-curl.exe -i -H "X-Token: <Q05_DEVICE_TOKEN>" https://<worker>.workers.dev/api/ota/manifest
+curl.exe -i -H "X-Token: <Q05_DEVICE_TOKEN>" https://<host>/api/ota/manifest
 ```
 
 Ожидается `200` и текст `Q05OTA1`. Без заголовка — `401`.
