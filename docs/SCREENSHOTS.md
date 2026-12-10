@@ -99,5 +99,3 @@
 ![Журнал событий на головном устройстве](../assets/screenshots/head-unit/08-event-log.png)
 
 ![Информационный виджет Q05 Cloud на домашнем экране](../assets/screenshots/head-unit/09-widget.png)
-
-![Виджет на домашнем экране ГУ целиком](../assets/screenshots/head-unit/10-widget-home.png)
